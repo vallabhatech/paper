@@ -4,12 +4,12 @@ The growing quality and accessibility of deep-learning-based face manipulation h
 
 CNN-based detectors learn visual representations from facial images and video frames. However, subtle manipulation traces may be concentrated around facial regions such as the eyes, mouth, and blending boundaries. A conventional CNN does not explicitly encode which spatial features should receive greater emphasis. In addition, measured performance depends on manipulation types, dataset composition, split design, compression, and evaluation protocol. Strong results on one benchmark alone do not establish generalization to other datasets or real-world video conditions.
 
-This paper presents a framework for deepfake video detection using a CNN augmented with a Convolutional Block Attention Module (CBAM). Its intended pipeline extracts frames from a submitted video, detects and crops faces, normalizes the resulting images, and classifies facial content. The framework also includes Grad-CAM visualizations and a web application architecture with a FastAPI backend. Its evaluation plan covers in-domain metrics, a no-attention ablation, cross-dataset testing, and degraded-video conditions. The contributions of this work are:
+This paper evaluates a frame-based Xception detector augmented with CBAM against a matched Xception baseline. Facial images are classified independently and their probabilities are averaged at video level. The contributions of this work are:
 \begin{itemize}
-    \item A video-level detection pipeline design that combines facial preprocessing with CNN feature extraction and CBAM attention.
-    \item An evaluation protocol for independently examining attention, cross-dataset transfer from FaceForensics++ to Celeb-DF, and robustness to compression and reduced resolution.
-    \item An explainability and deployment design that pairs Grad-CAM visualizations with a FastAPI prediction service and a web-based results interface.
+    \item An implementation of channel and spatial attention after Xception feature extraction, with an otherwise matched no-attention baseline.
+    \item A documented, balanced FaceForensics++ mirror-subset pilot with source-ID split checks, frame- and video-level metrics, and computational cost comparison.
+    \item An analysis of the observed precision--recall trade-off and training behavior, alongside a proposed protocol for external validation, robustness and explainability.
 \end{itemize}
-These contributions describe the proposed framework and evaluation design. The available project material does not include completed experimental results or enough implementation details to reproduce a specific trained model; accordingly, this paper does not claim measured improvements.
+The experiment is a single-seed pilot, not a full benchmark or evidence of operational forensic reliability.
 
 The remainder of this paper is organized as follows. Section II reviews related work. Section III describes the proposed method. Section IV presents the experimental setup, Section V reports results, and Section VI concludes the paper.

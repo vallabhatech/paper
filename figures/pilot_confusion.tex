@@ -1,0 +1,21 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.75cm,y=.75cm,font=\scriptsize]
+\foreach \x/\title/\tn/\fp/\fn/\tp in {0/Xception/12/3/3/12,4/{Xception + CBAM}/15/0/6/9}{
+\node at (\x+1,2.55) {\title};
+\foreach \i/\j/\v in {0/1/\tn,1/1/\fp,0/0/\fn,1/0/\tp}{
+\pgfmathsetmacro{\shade}{8+65*\v/15}
+\fill[blue!\shade] (\x+\i,\j) rectangle ++(1,1);
+\draw[white] (\x+\i,\j) rectangle ++(1,1);
+\node[fill=white,inner sep=1pt] at (\x+\i+.5,\j+.5) {\v};
+}
+\node at (\x+.5,-.22) {Real};
+\node at (\x+1.5,-.22) {Fake};
+\node[anchor=east] at (\x-.05,1.5) {Real};
+\node[anchor=east] at (\x-.05,.5) {Fake};
+\node at (\x+1,-.65) {Predicted};
+}
+\end{tikzpicture}
+\caption{Video confusion matrices. Rows denote actual classes; columns denote predictions.}
+\label{fig:pilot-cm}
+\end{figure}

@@ -1,7 +1,7 @@
 \section{Methodology}
 
 \subsection{System Overview}
-Given an input video, the system samples frames, detects and crops faces, normalizes the crops, and applies a CNN with CBAM to obtain frame-level scores. The valid frame scores are aggregated into a video-level prediction. Grad-CAM is generated for selected frames, and the backend returns the prediction, score, and visualization to the frontend. CBAM operates on feature channels and spatial locations within a frame; it is not a temporal-attention module.
+Given an input video, the system samples frames, detects and crops faces, normalizes the crops, and applies a CNN with CBAM to obtain frame-level scores. The valid frame scores are aggregated into a video-level prediction. Grad-CAM and a backend visualization service are proposed extensions; their performance is not evaluated here. CBAM operates on feature channels and spatial locations within a frame; it is not a temporal-attention module.
 
 \begin{figure*}[t]
     \centering
@@ -15,12 +15,12 @@ Given an input video, the system samples frames, detects and crops faces, normal
     ]
         \node[stage] (upload) {Video\\upload};
         \node[stage,right=of upload] (sample) {Frame\\sampling};
-        \node[stage,right=of sample] (face) {Face detection,\\alignment, crop};
+        \node[stage,right=of sample] (face) {Face detection,\\crop (proposed)};
         \node[stage,right=of face] (preprocess) {Resize, normalize,\\training augmentation};
         \node[stage,right=of preprocess] (cbam) {CNN backbone\\+ CBAM};
         \node[stage,right=of cbam] (framescore) {Frame-level\\fake scores};
         \node[stage,right=of framescore] (aggregate) {Mean aggregation\\+ threshold};
-        \node[stage,right=of aggregate] (prediction) {Video label\\+ confidence};
+        \node[stage,right=of aggregate] (prediction) {Video label\\+ score};
         \node[auxiliary,below=9mm of framescore] (gradcam) {Grad-CAM\\selected-frame heatmap};
         \draw[flow] (upload) -- (sample);
         \draw[flow] (sample) -- (face);
@@ -32,7 +32,7 @@ Given an input video, the system samples frames, detects and crops faces, normal
         \draw[explain] (framescore.south) -- (gradcam.north);
     \end{tikzpicture}%
     }
-    \caption{Proposed video-detection pipeline. CBAM refines spatial feature maps within each sampled frame; Grad-CAM uses the target-class score and convolutional activations to produce a selected-frame explanation.}
+    \caption{Conceptual deployment pipeline. The pilot starts from preprocessed mirror face images; raw-video face detection and the dashed Grad-CAM branch are not evaluated in the reported experiment.}
     \label{fig:architecture}
 \end{figure*}
 
@@ -42,12 +42,12 @@ Let a video be represented by the sampled frames $V=\{I_t\}_{t=1}^{T}$, where $T
     F_t=\mathcal{A}(\mathcal{D}(I_t)).
     \label{eq:face-preprocessing}
 \end{equation}
-The implementation must define how it selects a face when multiple detections occur and how it handles frames with no valid face. After resizing, a pixel value $x_{c,u,v}\in[0,255]$ may be scaled and standardized channel-wise as
+In the completed pilot, face crops were already provided by the mirror; the original detector, alignment procedure and failed-detection policy are unverified. Raw-video cropping is a separate proposed deployment step. After resizing, a pixel value $x_{c,u,v}\in[0,255]$ may be scaled and standardized channel-wise as
 \begin{equation}
     \tilde{x}_{c,u,v}=\frac{x_{c,u,v}/255-\mu_c}{\sigma_c},
     \label{eq:normalization}
 \end{equation}
-where $\mu_c$ and $\sigma_c$ are the selected channel mean and standard deviation; setting $\mu_c=0$ and $\sigma_c=1$ gives simple scaling to $[0,1]$. Their actual values and the input resolution must be reported. During training, augmentation is represented by $\tilde{x}'=\mathcal{T}(\tilde{x})$, where $\mathcal{T}$ is sampled from label-preserving transformations such as horizontal flipping, brightness/contrast changes, or compression simulation. Augmentation is not applied to validation or test data, except in explicitly defined robustness experiments.
+where $\mu_c$ and $\sigma_c$ are the selected channel mean and standard deviation; setting $\mu_c=0$ and $\sigma_c=1$ gives simple scaling to $[0,1]$. The notebook resizes RGB crops to $299\times299$ and uses $\mu_c=\sigma_c=0.5$ for all channels. Training uses random horizontal flipping; validation and test inputs are not randomly augmented. Augmentation is not applied to validation or test data, except in explicitly defined robustness experiments.
 
 \subsection{CNN Feature Extraction and CBAM}
 A convolutional layer maps an input feature tensor $X$ to output feature maps $Y$; for output channel $o$,
@@ -56,7 +56,7 @@ A convolutional layer maps an input feature tensor $X$ to output feature maps $Y
     K_{o,c,m,n}X_{c,i+m,j+n}+b_o,
     \label{eq:convolution}
 \end{equation}
-where $K$ and $b$ denote learned kernels and biases. A rectified linear unit applies $\operatorname{ReLU}(z)=\max(0,z)$. The backbone therefore learns hierarchical spatial representations; the exact backbone and CBAM insertion point are implementation choices that must be reported. Xception and ResNet are candidate backbones \cite{chollet2017xception,he2016deep}, but the supplied project description does not identify the selected network, classifier head, initialization, input dimensions, or parameter count. The architecture in Fig.~\ref{fig:architecture} is therefore conceptual and must be checked against the final implementation.
+where $K$ and $b$ denote learned kernels and biases. A rectified linear unit applies $\operatorname{ReLU}(z)=\max(0,z)$. The implementation uses ImageNet-pretrained Xception \cite{chollet2017xception} (\texttt{legacy\_xception.tf\_in1k} in timm). CBAM acts on the final 2,048-channel feature tensor returned by the backbone, before spatial global average pooling and a two-output linear classifier. The baseline replaces CBAM with an identity mapping. The channel MLP uses reduction ratio 16 and bias-free $1\times1$ convolutions; spatial attention uses a bias-free $7\times7$ convolution. The resulting parameter counts are reported in Section V.
 
 For an intermediate feature tensor $F\in\mathbb{R}^{C\times H\times W}$, CBAM first computes channel attention using spatial average and maximum pooling and a shared multilayer perceptron:
 \begin{equation}
@@ -79,18 +79,18 @@ Here $\sigma$ is the sigmoid function, and $\otimes$ denotes broadcast element-w
 Here pooling is across channels, $[\,;\,]$ denotes concatenation, and $f^{7\times7}$ is a convolution with a $7\times7$ kernel. Thus channel attention addresses which features are informative, while spatial attention addresses where they are informative within a frame. These equations describe CBAM and do not imply that it models relationships across video frames.
 
 \subsection{Training Objective}
-For binary classification, let $y_i\in\{0,1\}$ be the label and $p_i$ the predicted probability of the fake class for training example $i$. The binary cross-entropy objective is
+For binary classification, let $y_i\in\{0,1\}$ be the label and $p_i$ the predicted probability of the fake class for training example $i$. The notebook uses unweighted two-class cross-entropy on two logits. In terms of the resulting fake-class softmax probability, this is equivalent to the binary cross-entropy objective
 \begin{equation}
     \mathcal{L}_{\mathrm{BCE}}=-\frac{1}{N}\sum_{i=1}^{N}
     \left[y_i\log(p_i)+(1-y_i)\log(1-p_i)\right],
     \label{eq:bce}
 \end{equation}
-where $N$ is the number of training examples. Any class weighting or alternative reduction used in training must be stated alongside the loss.
+where $N$ is the number of training examples. The implementation uses mean reduction without class weighting.
 
 \subsection{Inference}
-After CBAM refinement, global average pooling produces a feature vector $h_t$. A binary classifier computes a logit $z_t=\mathbf{w}^{\top}h_t+b$ and fake-class probability
+After CBAM refinement, global average pooling produces a feature vector $h_t$. A two-output linear classifier produces logits $z_{t,0}$ and $z_{t,1}$. The fake-class score is
 \begin{equation}
-    p_t=P(y_t=1\mid F_t)=\sigma(z_t)=\frac{1}{1+e^{-z_t}}.
+    p_t=\frac{\exp(z_{t,1})}{\exp(z_{t,0})+\exp(z_{t,1})}.
     \label{eq:frame-probability}
 \end{equation}
 The score is a model probability estimate, not proof of manipulation. Let $\mathcal{T}_v$ be the set of valid sampled frames for video $v$, with $N_v=|\mathcal{T}_v|$. Mean-probability aggregation gives
@@ -99,7 +99,7 @@ The score is a model probability estimate, not proof of manipulation. Let $\math
     \hat{y}_v=\mathbb{1}[P_v\geq\tau],
     \label{eq:video-aggregation}
 \end{equation}
-where $\tau$ is a decision threshold selected using the validation set. Mean aggregation is the protocol described here; the final implementation must use and report its actual rule, threshold, frame-sampling policy, and handling of videos with no valid faces.
+where $\tau=0.5$ is fixed for both models. Every evaluated video has ten retained frames; videos without usable faces are outside the completed mirror experiment. No threshold was tuned on the test set.
 
 \subsection{Grad-CAM Explainability}
 For target class $c$, let $A^k$ denote the $k$-th feature map of a selected convolutional layer, $y^c$ the class score, and $Z$ the number of spatial locations. Grad-CAM computes the feature-map importance weights and heatmap as
@@ -111,7 +111,7 @@ For target class $c$, let $A^k$ denote the $k$-th feature map of a selected conv
     \end{aligned}
     \label{eq:gradcam}
 \end{equation}
-The heatmap is resized and overlaid on the corresponding face crop for visualization. It indicates image regions that influence the model score; it is not independent evidence that those regions contain a manipulation artifact \cite{selvaraju2017gradcam}.
+In the proposed extension, the heatmap would be resized and overlaid on the corresponding face crop. No Grad-CAM outputs were supplied for the pilot. It indicates image regions that influence the model score; it is not independent evidence that those regions contain a manipulation artifact \cite{selvaraju2017gradcam}.
 
 \subsection{Application Architecture}
 The application is organized into a video-upload frontend, a FastAPI service, video and face preprocessing, model inference, Grad-CAM generation, and a result dashboard. The service packages the predicted label, confidence score, and visualization for the frontend. This architecture describes the intended end-to-end workflow; deployment performance, supported file limits, and operational behavior should be reported after they are verified in the running application.

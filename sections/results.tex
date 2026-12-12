@@ -1,20 +1,100 @@
 \section{Results and Discussion}
+\subsection{Video-Level Performance and Ablation}
+Table~\ref{tab:video} reports the held-out results at the fixed 0.5 threshold. Both models correctly classify 24 of 30 videos. Full CBAM increases ROC-AUC by 0.44 percentage points (computed before rounding), precision by 20 points and specificity by 20 points, but decreases recall by 20 points and F1 by 5 points. These results constitute the completed no-attention versus full-attention ablation.
 
-The supplied project material describes the intended metrics and evaluation scenarios but does not include completed runs, prediction outputs, or verified numerical measurements. Consequently, this section does not report accuracy, precision, recall, F1-score, ROC-AUC, confusion matrices, or comparative gains. Such values cannot be inferred from the proposed architecture or evaluation plan.
+\begin{table}[t]
+\caption{Video-level test metrics (\%); fake is positive. Changes use unrounded values.}
+\label{tab:video}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Metric & Xception & +CBAM & $\Delta$ (pp)\\
+\midrule
+Accuracy & 80.00 & 80.00 & 0.00\\
+Precision & 80.00 & 100.00 & +20.00\\
+Recall & 80.00 & 60.00 & -20.00\\
+F1 & 80.00 & 75.00 & -5.00\\
+ROC-AUC & 92.44 & 92.89 & +0.44\\
+Specificity & 80.00 & 100.00 & +20.00\\
+Balanced acc. & 80.00 & 80.00 & 0.00\\
+\bottomrule
+\end{tabular}
+\end{table}
 
-The final evaluation should report in-domain results on the held-out FaceForensics++ test partition, the matched no-CBAM ablation, and cross-dataset results on Celeb-DF. Compression and reduced-resolution results should be presented alongside the unmodified test condition, with the degradation settings specified. The discussion should analyze false positives and false negatives, distinguish within-dataset performance from cross-dataset transfer, and limit conclusions to the tested data and conditions.
+\begin{table}[t]
+\caption{Video-level confusion counts at threshold 0.5.}
+\label{tab:cm}
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Model & TN & FP & FN & TP\\
+\midrule
+Xception & 12 & 3 & 3 & 12\\
+Xception + CBAM & 15 & 0 & 6 & 9\\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\IfFileExists{figures/results.png}{
-    \begin{figure}[t]
-        \centering
-        \includegraphics[width=\linewidth]{results.png}
-        \caption{Evaluation results from completed experiments.}
-        \label{fig:results}
-    \end{figure}
-}{}
+The baseline misclassifies three authentic and three manipulated videos. CBAM makes no false-positive predictions on the 15 authentic videos, but misses six of 15 manipulated videos, corresponding to a 40\% false-negative rate versus 20\% for the baseline. Its perfect precision is therefore restricted to nine positive predictions on this small test set. It does not imply perfect deepfake detection or zero false-positive risk on new data.
 
-\subsection{Limitations}
-The present draft is limited by the absence of a confirmed backbone configuration, training details, data split counts, and experimental measurements. The proposed evaluation covers only FaceForensics++, Celeb-DF, and the specified degradation settings; it cannot establish performance across the broader manipulation diversity represented by DF40, in-the-wild content such as Deepfake-Eval-2024, or other distribution shifts \cite{yan2024df40,chandra2025deepfakeeval}. Compression and resolution changes may remove or alter visual cues, while face-detection errors and frame aggregation can affect video-level decisions. Demographic effects, calibration, and operational latency remain unmeasured in the available material. These are limitations of the evidence currently documented, not findings about the model's measured behavior.
+\input{figures/pilot_roc}
+\input{figures/pilot_confusion}
 
-\subsection{Ethical Use and Data Governance}
-Deepfake predictions can cause harm if a false positive is treated as proof of manipulation or a false negative as proof of authenticity. Model scores and Grad-CAM visualizations should therefore be presented as decision-support outputs, not as independent forensic evidence or a basis for consequential decisions. Dataset consent, license compliance, demographic representation, and privacy implications must be assessed for the specific data used. The available project material does not specify whether submitted videos are stored, logged, or deleted, or who can access them; these operational details must be established and disclosed before deployment.
+Fig.~\ref{fig:pilot-roc} compares ranking performance across thresholds. The curves cross, so neither classifier dominates uniformly. The small AUC difference is descriptive; with one seed, 30 test videos and related source content, statistical superiority cannot be inferred. A validation-only threshold study could investigate the precision--recall trade-off, but this study retains the original fixed threshold.
+
+\subsection{Frame-Level Evaluation}
+Table~\ref{tab:frame} uses the 300 test frames and the corresponding 30 aggregated video scores. CBAM improves frame AUC from 89.66\% to 90.54\%, while frame accuracy falls slightly and recall falls substantially. For both models, video aggregation yields a higher AUC than individual-frame scoring. This comparison is descriptive because frames from the same video are not independent observations.
+\begin{table*}[t]
+\caption{Frame- and video-level performance (\%).}
+\label{tab:frame}
+\centering
+\begin{tabular}{llrrrrrr}
+\toprule
+Model & Unit & $N$ & Accuracy & Precision & Recall & F1 & AUC\\
+\midrule
+Xception & Frame & 300 & 80.33 & 80.54 & 80.00 & 80.27 & 89.66\\
+Xception & Video & 30 & 80.00 & 80.00 & 80.00 & 80.00 & 92.44\\
+Xception + CBAM & Frame & 300 & 79.67 & 96.84 & 61.33 & 75.10 & 90.54\\
+Xception + CBAM & Video & 30 & 80.00 & 100.00 & 60.00 & 75.00 & 92.89\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Training Behavior}
+The baseline training loss decreases from 0.6433 to 0.1945, and its validation loss decreases from 0.6854 to 0.5372. CBAM training loss decreases from 0.6530 to 0.1815, whereas its validation loss increases overall from 0.6681 to 0.7379. The widening train--validation gap for CBAM indicates possible overfitting or poor score calibration on this limited sample; the loss curves alone do not establish the cause. Based on validation video ROC-AUC, the selected epochs are 5 (0.8800) for Xception and 4 (0.8889) for CBAM. The reported test metrics refer to the selected checkpoints, not necessarily the final epoch.
+
+\input{figures/pilot_loss}
+\begin{table}[t]
+\caption{Validation AUC and losses at selected epochs.}
+\label{tab:bestepoch}
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Model & Epoch & Train loss & Val loss & Val AUC\\
+\midrule
+Xception & 5 & 0.1945 & 0.5372 & 0.8800\\
++CBAM & 4 & 0.4838 & 0.6989 & 0.8889\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Computational Cost}
+\begin{table}[t]
+\caption{Model complexity and recorded run time.}
+\label{tab:complexity}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Model & Parameters & Size (MiB) & Time (s)\\
+\midrule
+Xception & 20,811,050 & 79.68 & 78.9\\
++CBAM & 21,335,436 & 81.68 & 86.8\\
+\bottomrule
+\end{tabular}
+\end{table}
+CBAM adds 524,386 parameters (2.52\%) and 2.00 MiB of serialized checkpoint storage. Recorded run time increases by 7.9 seconds (10.01\%). The notebook's timer includes training, validation, checkpoint writes and final evaluation; it is not an isolated GPU training or inference latency benchmark. No throughput or FLOP measurement is available.
+
+\subsection{Limitations and Ethical Use}
+The reported run uses a single seed and only 30 test videos from a balanced, quota-selected third-party mirror subset with one manipulation family and unknown compression provenance. The results cannot be interpreted as full FF++ performance, identity-independent generalization, or performance on in-the-wild content and diverse manipulations \cite{yan2024df40,chandra2025deepfakeeval}. No Celeb-DF test, channel-only or spatial-only ablation, degradation robustness test, Grad-CAM result, calibration assessment, demographic analysis, or measured deployment latency is available. Repeated matched-seed experiments and source-aware uncertainty analysis are required before claiming a reproducible improvement.
+
+False positives and false negatives can both cause harm. Scores should be treated as decision support rather than proof of manipulation or authenticity. Dataset access terms, mirror provenance, privacy practices, and handling of submitted media must be documented before deployment.

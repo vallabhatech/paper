@@ -1,97 +1,63 @@
 \section{Experimental Setup}
-
 \subsection{Dataset and Splits}
-The proposed evaluation uses two established deepfake benchmarks, FaceForensics++ and Celeb-DF (v2), to distinguish in-domain detection from cross-dataset generalization.
-
-\subsubsection{FaceForensics++}
-FaceForensics++ \cite{rossler2019faceforensics} contains 1,000 original videos and 4,000 manipulated videos across four original manipulation methods: DeepFakes, Face2Face, FaceSwap, and NeuralTextures. The benchmark provides raw and compressed variants, enabling evaluation under different compression conditions. The proposed protocol uses its official source-video training, validation, and test partitions (720, 140, and 140 original videos, respectively), assigning derived manipulations and sampled frames to the corresponding source partition.
-
-\subsubsection{Celeb-DF (v2)}
-Celeb-DF (v2) \cite{li2020celebdf} contains 590 real and 5,639 synthesized videos. Its higher-quality facial synthesis provides a challenging external benchmark. The proposed protocol reserves the official test list for cross-dataset evaluation without target-set training, threshold tuning, or checkpoint selection.
+FaceForensics++ (FF++) \cite{rossler2019faceforensics} is the source benchmark. The completed pilot used the third-party Hugging Face face-image mirror \texttt{terrich1/ff-images-dataset}, retaining only the original and Deepfakes categories. The source compression setting is unverified; the results are not a full FF++ or C23 benchmark. Celeb-DF (v2) \cite{li2020celebdf} is reserved for external testing and was not used in this run.
 
 \begin{table}[t]
-\caption{Published benchmark sizes, not measured experimental sample counts.}
+\caption{Actual pilot dataset distribution from the run manifest.}
 \label{tab:datasets}
 \centering
-\begin{tabular}{lrrr}
+\begin{tabular}{lrrrr}
 \toprule
-Dataset & Real & Fake & Total \\
+Split & Real & Fake & Videos & Frames\\
 \midrule
-FaceForensics++ & 1,000 & 4,000 & 5,000 \\
-Celeb-DF (v2) & 590 & 5,639 & 6,229 \\
+Train & 70 & 70 & 140 & 1,400\\
+Validation & 15 & 15 & 30 & 300\\
+Test & 15 & 15 & 30 & 300\\
+\midrule
+Total & 100 & 100 & 200 & 2,000\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The counts in Table~\ref{tab:datasets} describe the original four-method FaceForensics++ benchmark and Celeb-DF (v2), not the number of samples processed in this study. Actual dataset versions, compression settings, partition counts, exclusions, class balancing, and label mapping must be recorded from the final run. All frames and derived manipulations of a source video must remain in the same partition to prevent leakage. Identity overlap should be audited and reported where identity metadata is available. No completed benchmark run is claimed.
+The notebook selects mirror records according to the FF++ source-pair split lists, accepts every third indexed frame until its per-video quota is reached, and balances the available videos by class. The exported manifest contains exactly ten retained frames per video, no duplicate split/label/video/frame keys, and no source-ID component shared across the recorded splits. This ID audit does not establish person-level identity separation or independent verification of the mirror's labels and preprocessing. The quota-based sample is not a random sample of the entire benchmark. Images are stored as RGB crops resized to $299\times299$.
 
 \subsection{Implementation Details}
-The proposed software stack uses Python and PyTorch with torchvision for model and image-processing components, OpenCV for video decoding and frame extraction, and FastAPI for the prediction service. MediaPipe or MTCNN is identified as a possible face detector, but the selected implementation is not specified. The project description also names scikit-learn for metric computation and a web frontend for presenting results. Framework versions, exact hardware, backbone, input resolution, optimizer, learning rate, batch size, epochs, augmentation parameters, random seed, checkpoint-selection rule, and trained model weights were not supplied. These values are necessary for reproducing and interpreting an experimental result.
-
-\subsection{Evaluation Metrics}
-The evaluation protocol reports accuracy, precision, recall, F1-score, ROC-AUC, and a confusion matrix, with manipulated video defined as the positive class. For a binary classifier, precision and recall are
-\begin{equation}
-    \mathrm{Precision}=\frac{TP}{TP+FP}, \qquad
-    \mathrm{Recall}=\frac{TP}{TP+FN},
-\end{equation}
-where $TP$, $FP$, and $FN$ denote true positives, false positives, and false negatives, respectively. Accuracy and F1-score are
-\begin{equation}
-    \begin{aligned}
-        \mathrm{Accuracy}&=\frac{TP+TN}{TP+TN+FP+FN},\\
-        \mathrm{F1}&=2\frac{\mathrm{Precision}\cdot\mathrm{Recall}}
-        {\mathrm{Precision}+\mathrm{Recall}}.
-    \end{aligned}
-\end{equation}
-The confusion matrix is organized with actual labels by row and predicted labels by column:
-\begin{table}[t]
-    \caption{Binary confusion matrix; the manipulated class is positive.}
-    \label{tab:confusion-matrix}
-    \centering
-    \begin{tabular}{lcc}
-        \toprule
-        & Predicted Real & Predicted Fake \\
-        \midrule
-        Actual Real & $TN$ & $FP$ \\
-        Actual Fake & $FN$ & $TP$ \\
-        \bottomrule
-    \end{tabular}
-\end{table}
-The receiver operating characteristic (ROC) curve evaluates the true-positive rate (TPR) against the false-positive rate (FPR) over decision thresholds:
-\begin{equation}
-    \begin{aligned}
-        \mathrm{TPR}&=\frac{TP}{TP+FN},\qquad
-        \mathrm{FPR}=\frac{FP}{FP+TN},\\
-        \mathrm{AUC}&=\int_{0}^{1}\mathrm{TPR}(u)\,du.
-    \end{aligned}
-\end{equation}
-where $u$ denotes FPR. Metrics should be computed at the video level using the aggregated video prediction, and this unit should be kept consistent across comparisons. ROC-AUC should use continuous prediction scores rather than thresholded labels.
-
-\subsection{Ablation Study}
-The proposed ablation study isolates the contribution of channel and spatial attention in CBAM. Four variants of the same CNN backbone are compared: a baseline without attention, channel attention only, spatial attention only, and the complete sequential channel--spatial CBAM. Xception is the intended backbone for this comparison, subject to confirmation against the implemented model. Disabled attention stages are replaced by identity mappings, while the classifier head and feature dimensions remain unchanged.
-
-All variants must be trained independently on the same FaceForensics++ training partition using matched initialization policy, preprocessing, frame sampling, augmentation, optimizer, learning-rate schedule, training budget, and checkpoint-selection criterion. Thresholds are selected on the source validation partition only. Each variant is evaluated at video level on the held-out FaceForensics++ test partition and the official Celeb-DF (v2) test list without target-domain tuning. At least three matched random seeds are recommended, with mean and standard deviation reported across runs.
+The run configuration records seed 42, a Tesla T4 GPU, PyTorch 2.14.1+cu130 and timm 1.0.31. The notebook uses AdamW, unweighted cross-entropy, CUDA mixed precision and two training stages: three head-training epochs at learning rate $10^{-3}$ with the backbone frozen, followed by two fine-tuning epochs at $10^{-4}$ with the last Xception block and terminal convolutions and batch-normalization parameters unfrozen. The backbone is kept in evaluation mode during training. The fine-tuning stage starts from the best head-stage checkpoint, and the best validation video ROC-AUC across all epochs selects the final checkpoint. There is no learning-rate scheduler. Both models follow the same training budget and preprocessing. Model selection is performed on validation data rather than test data.
 
 \begin{table}[t]
-\caption{Proposed attention ablation matrix; results pending.}
-\label{tab:ablation}
+\caption{Pilot training configuration.}
+\label{tab:training}
 \centering
-\begin{tabular}{lcccc}
+\begin{tabular}{ll}
 \toprule
-Variant & CA & SA & FF++ AUC & CDF AUC \\
+Setting & Value\\
 \midrule
-CNN baseline & No & No & -- & -- \\
-Channel only & Yes & No & -- & -- \\
-Spatial only & No & Yes & -- & -- \\
-Full CBAM & Yes & Yes & -- & -- \\
+Input resolution & $299\times299$ RGB\\
+Frames per video & 10\\
+Batch size / seed & 8 / 42\\
+Head / fine-tuning epochs & 3 / 2\\
+Optimizer & AdamW\\
+Head / fine-tuning LR & $10^{-3}$ / $10^{-4}$\\
+Initialization & ImageNet-pretrained Xception\\
+Augmentation & Random horizontal flip\\
+Checkpoint selection & Maximum validation video AUC\\
+Aggregation / threshold & Mean fake probability / 0.5\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:ablation} specifies the comparison matrix, where CA and SA denote channel and spatial attention, respectively, and CDF denotes Celeb-DF (v2). Dashes indicate unmeasured results. Accuracy, precision, recall, F1-score, ROC-AUC, parameter count, and inference latency should be reported for each variant. The incremental contribution of CBAM for metric $M$ is defined as
+\subsection{Evaluation Metrics}
+Manipulated content is the positive class. With $TP$, $TN$, $FP$, and $FN$ denoting confusion-matrix counts, we calculate
 \begin{equation}
-    \Delta M=M_{\mathrm{CBAM}}-M_{\mathrm{baseline}}.
+\begin{aligned}
+\mathrm{Acc}&=(TP+TN)/(TP+TN+FP+FN),\\
+\mathrm{Prec}&=TP/(TP+FP),\\
+\mathrm{Rec}&=TP/(TP+FN),\\
+\mathrm{F1}&=2TP/(2TP+FP+FN),\\
+\mathrm{Spec}&=TN/(TN+FP).
+\end{aligned}
 \end{equation}
-For metrics expressed as percentages, differences are reported in percentage points. Paired video-level bootstrap confidence intervals for AUC differences can quantify uncertainty on each test set. Parameter counts and latency help distinguish predictive gains from computational overhead. Grad-CAM is a post-hoc explanation method and is not treated as a classification attention module. No improvement is asserted before the matched experiments are completed.
+Balanced accuracy is the mean of recall and specificity. ROC-AUC is calculated from continuous fake-class scores across thresholds, not binary predictions. The primary unit is a video; frame results are secondary and correlated within each video. Exported predictions were checked against manifest test keys, and the mean of each video's frame probabilities reproduces its exported score to floating-point precision.
 
-\subsection{Generalization and Robustness}
-Cross-dataset generalization is assessed by training on FaceForensics++ and testing on Celeb-DF without fitting to the target test set. For robustness, let $\mathcal{D}$ denote a specified video degradation, such as compression or spatial downsampling. The transformed test input is $V_{d}=\mathcal{D}(V)$; performance on $V_d$ is compared with performance on the original $V$ using the same trained model and decision protocol. Codec, compression quality, target resolution, and any resizing applied before inference must be recorded. No baseline or test result should be presented unless the corresponding experiment has been run under a documented protocol.
+\subsection{Ablation and External Evaluation}
+The completed comparison isolates full CBAM versus no attention on the same Xception backbone. Channel-only and spatial-only variants have not been trained. A future factorial ablation should evaluate both variants on identical data and training budgets, with at least three matched seeds and uncertainty estimates that account for related source videos. Future external evaluation will freeze source-trained weights and threshold on the official Celeb-DF (v2) test list, without target-set tuning. Compression and resolution robustness experiments must specify the codec, quality and target resolution; they were not performed in this pilot.

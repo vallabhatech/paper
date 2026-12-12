@@ -1,0 +1,18 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=4.9cm,y=3.5cm,font=\scriptsize]
+\draw[gray,dashed] (0,0)--(1,1);
+\draw[blue,very thick] (0,0)--(0,.066667)--(0,.733333)--(.2,.733333)--(.2,.8)--(.266667,.8)--(.266667,.866667)--(.333333,.866667)--(.333333,1)--(1,1);
+\draw[orange,very thick] (0,0)--(0,.066667)--(0,.666667)--(.133333,.666667)--(.133333,.933333)--(.533333,.933333)--(.533333,1)--(1,1);
+\draw[->] (0,0)--(1.06,0) node[below left=3pt] {False positive rate};
+\draw[->] (0,0)--(0,1.08);
+\node[rotate=90] at (-.18,.5) {True positive rate};
+\foreach \t in {0,.2,.4,.6,.8,1} {
+\draw (\t,0)--++(0,-.025) node[below] {\t};
+\draw (0,\t)--++(-.018,0) node[left] {\t};
+}
+\node[fill=white,draw=gray,anchor=south east,align=left,inner sep=3pt] at (.99,.08) {\textcolor{blue}{Xception: 0.9244}\\\textcolor{orange}{+CBAM: 0.9289}};
+\end{tikzpicture}
+\caption{Video-level ROC curves reconstructed from the exported test prediction scores.}
+\label{fig:pilot-roc}
+\end{figure}

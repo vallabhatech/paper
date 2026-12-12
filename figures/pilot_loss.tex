@@ -1,0 +1,16 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.95cm,y=3.0cm,font=\scriptsize]
+\draw[->] (1,0)--(5.45,0) node[below left] {Epoch};
+\draw[->] (1,0)--(1,.87);
+\node[rotate=90] at (.35,.45) {Loss};
+\foreach \e in {1,2,3,4,5} {\draw (\e,0)--++(0,-.025) node[below] {\e};}
+\foreach \l in {0,.2,.4,.6,.8} {\draw (1,\l)--++(-.08,0) node[left] {\l};}
+\draw[blue,thick] (1,.64330745)--(2,.56361051)--(3,.50752596)--(4,.47338362)--(5,.19449124);
+\draw[blue,thick,dashed] (1,.68544729)--(2,.75808797)--(3,.69776899)--(4,.64240981)--(5,.53718401);
+\draw[orange,thick] (1,.65301208)--(2,.56392803)--(3,.51618923)--(4,.48380276)--(5,.18153330);
+\draw[orange,thick,dashed] (1,.66809285)--(2,.71411407)--(3,.66213687)--(4,.69887470)--(5,.73788185);
+\end{tikzpicture}
+\caption{Training (solid) and validation (dashed) losses by epoch: Xception (blue) and Xception + CBAM (orange), reconstructed from the exported histories.}
+\label{fig:pilot-loss}
+\end{figure}
