@@ -66,5 +66,32 @@ The receiver operating characteristic (ROC) curve evaluates the true-positive ra
 \end{equation}
 where $u$ denotes FPR. Metrics should be computed at the video level using the aggregated video prediction, and this unit should be kept consistent across comparisons. ROC-AUC should use continuous prediction scores rather than thresholded labels.
 
-\subsection{Ablation, Generalization, and Robustness}
-The attention ablation compares the CBAM model with an otherwise equivalent CNN without attention, using identical splits, preprocessing, training budget, and evaluation metrics. Cross-dataset generalization is assessed by training on FaceForensics++ and testing on Celeb-DF without fitting to the target test set. For robustness, let $\mathcal{D}$ denote a specified video degradation, such as compression or spatial downsampling. The transformed test input is $V_{d}=\mathcal{D}(V)$; performance on $V_d$ is compared with performance on the original $V$ using the same trained model and decision protocol. Codec, compression quality, target resolution, and any resizing applied before inference must be recorded. No baseline or test result should be presented unless the corresponding experiment has been run under a documented protocol.
+\subsection{Ablation Study}
+The proposed ablation study isolates the contribution of channel and spatial attention in CBAM. Four variants of the same CNN backbone are compared: a baseline without attention, channel attention only, spatial attention only, and the complete sequential channel--spatial CBAM. Xception is the intended backbone for this comparison, subject to confirmation against the implemented model. Disabled attention stages are replaced by identity mappings, while the classifier head and feature dimensions remain unchanged.
+
+All variants must be trained independently on the same FaceForensics++ training partition using matched initialization policy, preprocessing, frame sampling, augmentation, optimizer, learning-rate schedule, training budget, and checkpoint-selection criterion. Thresholds are selected on the source validation partition only. Each variant is evaluated at video level on the held-out FaceForensics++ test partition and the official Celeb-DF (v2) test list without target-domain tuning. At least three matched random seeds are recommended, with mean and standard deviation reported across runs.
+
+\begin{table}[t]
+\caption{Proposed attention ablation matrix; results pending.}
+\label{tab:ablation}
+\centering
+\begin{tabular}{lcccc}
+\toprule
+Variant & CA & SA & FF++ AUC & CDF AUC \\
+\midrule
+CNN baseline & No & No & -- & -- \\
+Channel only & Yes & No & -- & -- \\
+Spatial only & No & Yes & -- & -- \\
+Full CBAM & Yes & Yes & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:ablation} specifies the comparison matrix, where CA and SA denote channel and spatial attention, respectively, and CDF denotes Celeb-DF (v2). Dashes indicate unmeasured results. Accuracy, precision, recall, F1-score, ROC-AUC, parameter count, and inference latency should be reported for each variant. The incremental contribution of CBAM for metric $M$ is defined as
+\begin{equation}
+    \Delta M=M_{\mathrm{CBAM}}-M_{\mathrm{baseline}}.
+\end{equation}
+For metrics expressed as percentages, differences are reported in percentage points. Paired video-level bootstrap confidence intervals for AUC differences can quantify uncertainty on each test set. Parameter counts and latency help distinguish predictive gains from computational overhead. Grad-CAM is a post-hoc explanation method and is not treated as a classification attention module. No improvement is asserted before the matched experiments are completed.
+
+\subsection{Generalization and Robustness}
+Cross-dataset generalization is assessed by training on FaceForensics++ and testing on Celeb-DF without fitting to the target test set. For robustness, let $\mathcal{D}$ denote a specified video degradation, such as compression or spatial downsampling. The transformed test input is $V_{d}=\mathcal{D}(V)$; performance on $V_d$ is compared with performance on the original $V$ using the same trained model and decision protocol. Codec, compression quality, target resolution, and any resizing applied before inference must be recorded. No baseline or test result should be presented unless the corresponding experiment has been run under a documented protocol.
