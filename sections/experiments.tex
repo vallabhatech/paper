@@ -1,7 +1,29 @@
 \section{Experimental Setup}
 
 \subsection{Dataset and Splits}
-FaceForensics++ is thus designated as the primary dataset for training and in-domain evaluation, with Celeb-DF reserved for cross-dataset testing. The supplied project description does not identify dataset versions, compression settings, sample counts, manipulation categories included, or actual partition counts. These must be reported from the data used in the final run. Splits should be performed at the source-video level, and, where applicable, identities should not overlap between training and test partitions. All sampled frames from a video must remain in the same partition to prevent leakage. Any filtering, class balancing, or label mapping must also be documented.
+The proposed evaluation uses two established deepfake benchmarks, FaceForensics++ and Celeb-DF (v2), to distinguish in-domain detection from cross-dataset generalization.
+
+\subsubsection{FaceForensics++}
+FaceForensics++ \cite{rossler2019faceforensics} contains 1,000 original videos and 4,000 manipulated videos across four original manipulation methods: DeepFakes, Face2Face, FaceSwap, and NeuralTextures. The benchmark provides raw and compressed variants, enabling evaluation under different compression conditions. The proposed protocol uses its official source-video training, validation, and test partitions (720, 140, and 140 original videos, respectively), assigning derived manipulations and sampled frames to the corresponding source partition.
+
+\subsubsection{Celeb-DF (v2)}
+Celeb-DF (v2) \cite{li2020celebdf} contains 590 real and 5,639 synthesized videos. Its higher-quality facial synthesis provides a challenging external benchmark. The proposed protocol reserves the official test list for cross-dataset evaluation without target-set training, threshold tuning, or checkpoint selection.
+
+\begin{table}[t]
+\caption{Published benchmark sizes, not measured experimental sample counts.}
+\label{tab:datasets}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Dataset & Real & Fake & Total \\
+\midrule
+FaceForensics++ & 1,000 & 4,000 & 5,000 \\
+Celeb-DF (v2) & 590 & 5,639 & 6,229 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The counts in Table~\ref{tab:datasets} describe the original four-method FaceForensics++ benchmark and Celeb-DF (v2), not the number of samples processed in this study. Actual dataset versions, compression settings, partition counts, exclusions, class balancing, and label mapping must be recorded from the final run. All frames and derived manipulations of a source video must remain in the same partition to prevent leakage. Identity overlap should be audited and reported where identity metadata is available. No completed benchmark run is claimed.
 
 \subsection{Implementation Details}
 The proposed software stack uses Python and PyTorch with torchvision for model and image-processing components, OpenCV for video decoding and frame extraction, and FastAPI for the prediction service. MediaPipe or MTCNN is identified as a possible face detector, but the selected implementation is not specified. The project description also names scikit-learn for metric computation and a web frontend for presenting results. Framework versions, exact hardware, backbone, input resolution, optimizer, learning rate, batch size, epochs, augmentation parameters, random seed, checkpoint-selection rule, and trained model weights were not supplied. These values are necessary for reproducing and interpreting an experimental result.
