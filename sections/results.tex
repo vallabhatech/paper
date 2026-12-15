@@ -1,6 +1,7 @@
 \section{Results and Discussion}
-Tables~\ref{tab:video} and~\ref{tab:confusion} report the held-out video results. Manipulated videos are the positive class.
-\begin{table}[t]
+\subsection{Held-out video performance}
+Table~\ref{tab:video} compares the two heads at seed 42. Adding CBAM raised balanced accuracy by 4.69 percentage points. The largest change was specificity, while average precision fell slightly.
+\begin{table}[H]
 \centering\small
 \caption{Seed-42 video test metrics (\%) on 120 c23 videos. Differences use unrounded scores.}
 \label{tab:video}
@@ -19,7 +20,9 @@ Average precision & 84.63 & 84.43 & -0.21\\
 \bottomrule
 \end{tabular}
 \end{table}
-\begin{table}[t]
+
+Table~\ref{tab:confusion} shows the decisions behind these changes. CBAM correctly classified 78 of 120 videos versus 75 for Xception. It recovered two additional originals and one additional manipulated video. The 80\% fake prevalence makes accuracy alone misleading: predicting every video as fake gives 80\% accuracy and 50\% balanced accuracy.
+\begin{table}[H]
 \centering\small
 \caption{Video confusion counts at threshold 0.5 (seed 42).}
 \label{tab:confusion}
@@ -32,45 +35,5 @@ Xception & 10 & 14 & 31 & 65\\
 \bottomrule
 \end{tabular}
 \end{table}
-\begin{table}[t]
-\centering\small
-\caption{Frame and video results at seed 42 (\%).}
-\label{tab:levels}
-\begin{tabular}{llrrr}
-\toprule
-Model & Unit & Accuracy & F1 & ROC-AUC\\
-\midrule
-Xception & frame & 61.46 & 73.53 & 59.23\\
-Xception & video & 62.50 & 74.29 & 60.50\\
-+CBAM & frame & 62.29 & 73.96 & 58.95\\
-+CBAM & video & 65.00 & 75.86 & 61.50\\
-\bottomrule
-\end{tabular}
-\end{table}
-\begin{table}[t]
-\centering\small
-\caption{Seed-42 validation-selected checkpoints.}
-\label{tab:epochs}
-\begin{tabular}{lrrrr}
-\toprule
-Model & Epoch & Train loss & Val. loss & Val. AUC\\
-\midrule
-Xception & 4 & 0.6581 & 0.6879 & 0.6006\\
-+CBAM & 3 & 0.6825 & 0.6874 & 0.5928\\
-\bottomrule
-\end{tabular}
-\end{table}
-\begin{table}[t]
-\centering\small
-\caption{Model size and seed-42 head-training time.}
-\label{tab:cost}
-\begin{tabular}{lrrr}
-\toprule
-Model & Parameters & Trainable & Time (s)\\
-\midrule
-Xception & 20,811,050 & 4,098 & 1.52\\
-+CBAM & 21,335,436 & 528,484 & 12.01\\
-\bottomrule
-\end{tabular}
-\end{table}
+
 \input{sections/c23_pilot}

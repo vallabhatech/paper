@@ -1,9 +1,9 @@
 \section{Experimental Setup}
-\subsection{Sampling and training}
+\subsection{Dataset and partitions}
 The c23 pilot sampled complete source pairs deterministically within the official FF++ c23 partitions. Each pair contributed two originals and two videos from each of Deepfakes, Face2Face, FaceSwap and NeuralTextures. Eligibility required at least three valid cached face images per video across all categories. The selected 24 training, eight validation and 12 test pairs contributed 240, 80 and 120 videos, respectively. Each retained video supplied four frames (1,760 total). The test set therefore contained 24 authentic and 96 manipulated videos.
 
-Both heads received identical spatial features from a frozen ImageNet-pretrained Xception at $192\times192$. Training used six epochs, batch size 32, learning rate $10^{-3}$ and real/fake cross-entropy weights of 2.5/0.625. Validation video ROC-AUC selected the checkpoint per run. Video scores averaged four frame probabilities and the decision threshold was 0.5. All three training seeds (42, 123 and 2026) used the same subset.
-\begin{table}[t]
+Table~\ref{tab:datasets} gives the class counts for each partition.
+\begin{table}[H]
 \centering\small
 \caption{FF++ c23 pilot by official partition.}
 \label{tab:datasets}
@@ -18,7 +18,9 @@ Total & 88 & 352 & 440 & 1760\\
 \bottomrule
 \end{tabular}
 \end{table}
-\begin{table}[t]
+\subsection{Training and model selection}
+Both heads received identical spatial features from a frozen ImageNet-pretrained Xception at $192\times192$. Training used six epochs, batch size 32, learning rate $10^{-3}$ and real/fake cross-entropy weights of 2.5/0.625. Validation video ROC-AUC selected the checkpoint per run. Video scores averaged four frame probabilities and the decision threshold was 0.5. All three training seeds (42, 123 and 2026) used the same subset. Table~\ref{tab:training} summarizes the shared protocol.
+\begin{table}[H]
 \centering\small
 \caption{FF++ c23 training and inference configuration.}
 \label{tab:training}

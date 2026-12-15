@@ -3,38 +3,26 @@
 \subsection{System Overview}
 Given an input video, the system samples frames, detects and crops faces, normalizes the crops, and applies a CNN with CBAM to obtain frame-level scores. The valid frame scores are aggregated into a video-level prediction. The c23 pilot includes qualitative Grad-CAM examples. The backend visualization service is a proposed extension. CBAM operates on feature channels and spatial locations within a frame; it is not a temporal-attention module.
 
-\begin{figure*}[t]
-    \centering
-    \resizebox{\textwidth}{!}{%
-    \begin{tikzpicture}[
-        node distance=0.28cm,
-        stage/.style={draw,rounded corners=1pt,align=center,text width=1.75cm,minimum height=0.82cm,inner sep=2pt,font=\scriptsize},
-        auxiliary/.style={draw,rounded corners=1pt,align=center,text width=2.35cm,minimum height=0.68cm,inner sep=2pt,font=\scriptsize},
-        flow/.style={-{Latex[length=1.6mm]},thick},
-        explain/.style={-{Latex[length=1.6mm]},dashed,thick}
-    ]
-        \node[stage] (upload) {Video\\upload};
-        \node[stage,right=of upload] (sample) {Frame\\sampling};
-        \node[stage,right=of sample] (face) {Face detection,\\crop (proposed)};
-        \node[stage,right=of face] (preprocess) {Resize, normalize,\\training augmentation};
-        \node[stage,right=of preprocess] (cbam) {CNN backbone\\+ CBAM};
-        \node[stage,right=of cbam] (framescore) {Frame-level\\fake scores};
-        \node[stage,right=of framescore] (aggregate) {Mean aggregation\\+ threshold};
-        \node[stage,right=of aggregate] (prediction) {Video label\\+ score};
-        \node[auxiliary,below=9mm of framescore] (gradcam) {Grad-CAM\\selected-frame heatmap};
-        \draw[flow] (upload) -- (sample);
-        \draw[flow] (sample) -- (face);
-        \draw[flow] (face) -- (preprocess);
-        \draw[flow] (preprocess) -- (cbam);
-        \draw[flow] (cbam) -- (framescore);
-        \draw[flow] (framescore) -- (aggregate);
-        \draw[flow] (aggregate) -- (prediction);
-        \draw[explain] (framescore.south) -- (gradcam.north);
-    \end{tikzpicture}%
-    }
-    \caption{Conceptual deployment pipeline. The pilot starts from cached face images. The dashed branch supplies qualitative examples in the c23 pilot.}
-    \label{fig:architecture}
-\end{figure*}
+Figure~\ref{fig:architecture} shows where the two heads differ and how their frame scores become a video decision.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=3mm and 4mm,
+box/.style={draw,rounded corners=1pt,align=center,font=\footnotesize,inner sep=4pt},
+flow/.style={-{Latex[length=1.4mm]}}]
+\node[box] (x) {Cached face crops\\Frozen Xception features};
+\node[box,below left=4mm and 1mm of x.south] (base) {Baseline\\Identity};
+\node[box,below right=4mm and 1mm of x.south] (att) {CBAM\\Channel and spatial attention};
+\node[box,below=19mm of x] (head) {Global pooling and linear classifier\\Frame fake probability};
+\node[box,below=of head] (video) {Mean over four frames\\Video decision at 0.5};
+\draw[flow] (x.south) -- (base.north);
+\draw[flow] (x.south) -- (att.north);
+\draw[flow] (base.south) -- (head.north west);
+\draw[flow] (att.south) -- (head.north east);
+\draw[flow] (head) -- (video);
+\end{tikzpicture}
+\caption{Matched Xception heads and video-level aggregation in the FF++ c23 pilot.}
+\label{fig:architecture}
+\end{figure}
 
 \subsection{Video Sampling and Preprocessing}
 Let a video be represented by the sampled frames $V=\{I_t\}_{t=1}^{T}$, where $T$ is the number of sampled frames. A face detector $\mathcal{D}$ and alignment/cropping operator $\mathcal{A}$ produce the facial input
