@@ -1,0 +1,3 @@
+model,total_parameters,trainable_parameters,parameters_millions,full_state_tensor_MiB,head_checkpoint_MiB
+xception,20811050,4098,20.81105,79.5961685180664,0.01771259307861328
+xception_cbam,21335436,528484,21.335436,81.59654235839844,2.0190114974975586

@@ -1,7 +1,7 @@
 \section{Methodology}
 
 \subsection{System Overview}
-Given an input video, the system samples frames, detects and crops faces, normalizes the crops, and applies a CNN with CBAM to obtain frame-level scores. The valid frame scores are aggregated into a video-level prediction. Grad-CAM and a backend visualization service are proposed extensions; their performance is not evaluated here. CBAM operates on feature channels and spatial locations within a frame; it is not a temporal-attention module.
+Given an input video, the system samples frames, detects and crops faces, normalizes the crops, and applies a CNN with CBAM to obtain frame-level scores. The valid frame scores are aggregated into a video-level prediction. The c23 pilot includes qualitative Grad-CAM examples. The backend visualization service is a proposed extension. CBAM operates on feature channels and spatial locations within a frame; it is not a temporal-attention module.
 
 \begin{figure*}[t]
     \centering
@@ -32,7 +32,7 @@ Given an input video, the system samples frames, detects and crops faces, normal
         \draw[explain] (framescore.south) -- (gradcam.north);
     \end{tikzpicture}%
     }
-    \caption{Conceptual deployment pipeline. The pilot starts from preprocessed mirror face images; raw-video face detection and the dashed Grad-CAM branch are not evaluated in the reported experiment.}
+    \caption{Conceptual deployment pipeline. Both pilots start from cached face images. The dashed branch supplies qualitative examples in the c23 pilot.}
     \label{fig:architecture}
 \end{figure*}
 
@@ -85,7 +85,7 @@ For binary classification, let $y_i\in\{0,1\}$ be the label and $p_i$ the predic
     \left[y_i\log(p_i)+(1-y_i)\log(1-p_i)\right],
     \label{eq:bce}
 \end{equation}
-where $N$ is the number of training examples. The implementation uses mean reduction without class weighting.
+where $N$ is the number of training examples. The balanced mirror pilot uses mean reduction without class weighting. The c23 pilot uses class-weighted cross-entropy.
 
 \subsection{Inference}
 After CBAM refinement, global average pooling produces a feature vector $h_t$. A two-output linear classifier produces logits $z_{t,0}$ and $z_{t,1}$. The fake-class score is
@@ -99,7 +99,7 @@ The score is a model probability estimate, not proof of manipulation. Let $\math
     \hat{y}_v=\mathbb{1}[P_v\geq\tau],
     \label{eq:video-aggregation}
 \end{equation}
-where $\tau=0.5$ is fixed for both models. Every evaluated video has ten retained frames; videos without usable faces are outside the completed mirror experiment. No threshold was tuned on the test set.
+where $\tau=0.5$ is fixed for both models. Each balanced mirror pilot video has ten retained frames; videos without usable faces are outside the completed mirror experiment. No threshold was tuned on the test set.
 
 \subsection{Grad-CAM Explainability}
 For target class $c$, let $A^k$ denote the $k$-th feature map of a selected convolutional layer, $y^c$ the class score, and $Z$ the number of spatial locations. Grad-CAM computes the feature-map importance weights and heatmap as
@@ -111,7 +111,7 @@ For target class $c$, let $A^k$ denote the $k$-th feature map of a selected conv
     \end{aligned}
     \label{eq:gradcam}
 \end{equation}
-In the proposed extension, the heatmap would be resized and overlaid on the corresponding face crop. No Grad-CAM outputs were supplied for the pilot. It indicates image regions that influence the model score; it is not independent evidence that those regions contain a manipulation artifact \cite{selvaraju2017gradcam}.
+The c23 pilot overlays the heatmap on the corresponding crop. The balanced mirror pilot did not export heatmaps. It indicates image regions that influence the model score; it is not independent evidence that those regions contain a manipulation artifact \cite{selvaraju2017gradcam}.
 
 \subsection{Application Architecture}
 The application is organized into a video-upload frontend, a FastAPI service, video and face preprocessing, model inference, Grad-CAM generation, and a result dashboard. The service packages the predicted label, confidence score, and visualization for the frontend. This architecture describes the intended end-to-end workflow; deployment performance, supported file limits, and operational behavior should be reported after they are verified in the running application.

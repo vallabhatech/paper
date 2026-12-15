@@ -1,0 +1,3 @@
+model,tn,fp,fn,tp
+xception,10,14,31,65
+xception_cbam,12,12,30,66

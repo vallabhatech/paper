@@ -1,0 +1,9 @@
+model,video_id,frame,label,fake_probability,feature_map_height,feature_map_width
+xception,Deepfakes/035_036,0,1,0.5468164682388306,6,6
+xception_cbam,Deepfakes/035_036,0,1,0.4986878037452698,6,6
+xception,Deepfakes/036_035,0,1,0.5650719404220581,6,6
+xception_cbam,Deepfakes/036_035,0,1,0.5447813868522644,6,6
+xception,original/035,0,0,0.5111497044563293,6,6
+xception_cbam,original/035,0,0,0.49525365233421326,6,6
+xception,original/036,0,0,0.4894549548625946,6,6
+xception_cbam,original/036,0,0,0.49367088079452515,6,6

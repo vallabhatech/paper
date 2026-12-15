@@ -1,0 +1,9 @@
+Metric,Xception (%),Xception + CBAM (%),Difference (percentage points)
+accuracy,62.5,65.0,2.5
+precision,82.28,84.62,2.34
+recall,67.71,68.75,1.04
+f1,74.29,75.86,1.58
+roc_auc,60.5,61.5,1.0
+specificity,41.67,50.0,8.33
+balanced_accuracy,54.69,59.38,4.69
+average_precision,84.63,84.43,-0.21
