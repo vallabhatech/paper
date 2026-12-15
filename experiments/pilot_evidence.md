@@ -8,3 +8,11 @@ Source: supplied Colab config.json, manifest.csv, comparison.csv, paper_* summar
 - Figures are vector LaTeX reconstructions of supplied ROC, confusion matrices and loss graphs. ROC vertices use the exported video probabilities; loss values are from the histories. The underlying files should be retained privately subject to dataset terms.
 - Parameter counts and elapsed times are from supplied exports; weights and raw run logs were not supplied for independent verification.
 - Pending: Celeb-DF, robustness, Grad-CAM, multiple seeds, channel-only/spatial-only ablation, calibration, inference latency and verified compression provenance.
+
+## Notebook output trace
+
+The supplied `VERITAS_Xception_AutoResume_Colab (3).ipynb` includes saved outputs for both models, the frame/video comparison, model complexity and dataset distribution. The epoch metrics in `notebook_training_history.csv` were transcribed from the saved training-cell output. Epoch numbers are global (1–5) and scores are fractions. This is an output transcription, not a new training run.
+
+The notebook reports 30 test videos and 300 test frames. At threshold 0.5, video FPR/FNR are 0.20/0.20 for Xception and 0.00/0.40 for Xception with CBAM. These rates use 15 real and 15 fake videos. CBAM's selected checkpoint is epoch 4 by validation video AUC; Xception's is epoch 5.
+
+The notebook alone does not provide the underlying manifest or prediction CSVs as standalone files for independent reanalysis. The earlier audit above refers to the previously supplied exports. To reproduce that audit, retain the original run's manifest, per-frame and per-video predictions, histories and configuration privately under the dataset terms. Saved notebook outputs can be stale if cells were rerun out of order.

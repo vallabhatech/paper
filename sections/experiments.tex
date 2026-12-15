@@ -61,3 +61,27 @@ Balanced accuracy is the mean of recall and specificity. ROC-AUC is calculated f
 
 \subsection{Ablation and External Evaluation}
 The completed comparison isolates full CBAM versus no attention on the same Xception backbone. Channel-only and spatial-only variants have not been trained. A future factorial ablation should evaluate both variants on identical data and training budgets, with at least three matched seeds and uncertainty estimates that account for related source videos. Future external evaluation will freeze source-trained weights and threshold on the official Celeb-DF (v2) test list, without target-set tuning. Compression and resolution robustness experiments must specify the codec, quality and target resolution; they were not performed in this pilot.
+
+\subsection{Expanded Benchmark Preparation}
+A subsequent notebook records preparation of official FF++ c23 videos for the original class and four manipulation methods: Deepfakes, Face2Face, FaceSwap and NeuralTextures. The saved preprocessing output reports 5,000 expected source files and 4,999 usable category-specific videos (49,990 frames). One Deepfakes test video was excluded by the usable-face criterion. Table~\ref{tab:expanded-prep} summarizes preparation only. These counts do not represent completed model evaluation.
+
+\begin{table}[t]
+\caption{Expanded preparation output, before model evaluation.}
+\label{tab:expanded-prep}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Split & Real & Fake & Frames\\
+\midrule
+Train & 720 & 2,880 & 36,000\\
+Validation & 140 & 560 & 7,000\\
+Test & 140 & 559 & 6,990\\
+\midrule
+Total & 1,000 & 3,999 & 49,990\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The expanded code selects up to ten frames per video, detects the largest face with a Haar cascade, adds a 20\% margin, and resizes crops to $299\times299$. It requires at least five detected frames per video. The code uses official source-pair splits, records method-qualified video IDs and checks that source pairs do not cross splits. The saved output reports reuse of 5,000 preprocessing archives. Archive provenance and actual manifest contents require independent verification.
+
+The expanded training code specifies inverse-frequency class-weighted cross-entropy, a change from the unweighted pilot. It includes paired source-group bootstrap intervals, per-manipulation summaries, optional Celeb-DF-v2 evaluation and repeated-seed aggregation. The supplied outputs do not show completed training or results for these analyses. The reported performance tables therefore remain those of the pilot.

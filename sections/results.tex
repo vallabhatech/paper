@@ -37,6 +37,9 @@ Xception + CBAM & 15 & 0 & 6 & 9\\
 
 The baseline misclassifies three authentic and three manipulated videos. CBAM makes no false-positive predictions on the 15 authentic videos, but misses six of 15 manipulated videos, corresponding to a 40\% false-negative rate versus 20\% for the baseline. Its perfect precision is therefore restricted to nine positive predictions on this small test set. It does not imply perfect deepfake detection or zero false-positive risk on new data.
 
+\subsection{Error Rates}
+At the fixed threshold, video-level false-positive rates are 20\% for Xception and 0\% for Xception with CBAM. False-negative rates are 20\% and 40\%, respectively. Each rate is based on only 15 videos of the corresponding class. The CBAM false-positive estimate therefore has substantial uncertainty despite the observed zero count.
+
 \input{figures/pilot_roc}
 \input{figures/pilot_confusion}
 
