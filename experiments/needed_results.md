@@ -15,3 +15,7 @@ Export the original VERITAS_Paper_Results.zip, including config.json, manifest.c
 - Calibration: report Brier score, ECE with binning, and reliability plots using held-out data.
 - Deployment: measure end-to-end and model-only latency, hardware, batch size, warm-up and repeated timings. Report median and p95.
 - Document limitations and privacy protections. Use validation data for threshold selection and keep test data untouched.
+
+## Updated priority after expanded preparation
+
+The expanded FF++ notebook reports 4,999 usable videos, but no completed GPU training. First finish both models on the prepared manifest and export their measured results. Then run external evaluation and matched repeat seeds. See expanded_notebook_status.md for the exact export list.
