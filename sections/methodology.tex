@@ -32,7 +32,7 @@ Given an input video, the system samples frames, detects and crops faces, normal
         \draw[explain] (framescore.south) -- (gradcam.north);
     \end{tikzpicture}%
     }
-    \caption{Conceptual deployment pipeline. Both pilots start from cached face images. The dashed branch supplies qualitative examples in the c23 pilot.}
+    \caption{Conceptual deployment pipeline. The pilot starts from cached face images. The dashed branch supplies qualitative examples in the c23 pilot.}
     \label{fig:architecture}
 \end{figure*}
 
@@ -42,12 +42,12 @@ Let a video be represented by the sampled frames $V=\{I_t\}_{t=1}^{T}$, where $T
     F_t=\mathcal{A}(\mathcal{D}(I_t)).
     \label{eq:face-preprocessing}
 \end{equation}
-In the completed pilot, face crops were already provided by the mirror; the original detector, alignment procedure and failed-detection policy are unverified. Raw-video cropping is a separate proposed deployment step. After resizing, a pixel value $x_{c,u,v}\in[0,255]$ may be scaled and standardized channel-wise as
+The pilot uses cached face crops; the original detector, alignment procedure and failed-detection policy are unverified. Raw-video cropping is a separate proposed deployment step. After resizing, a pixel value $x_{c,u,v}\in[0,255]$ may be scaled and standardized channel-wise as
 \begin{equation}
     \tilde{x}_{c,u,v}=\frac{x_{c,u,v}/255-\mu_c}{\sigma_c},
     \label{eq:normalization}
 \end{equation}
-where $\mu_c$ and $\sigma_c$ are the selected channel mean and standard deviation; setting $\mu_c=0$ and $\sigma_c=1$ gives simple scaling to $[0,1]$. The notebook resizes RGB crops to $299\times299$ and uses $\mu_c=\sigma_c=0.5$ for all channels. Training uses random horizontal flipping; validation and test inputs are not randomly augmented. Augmentation is not applied to validation or test data, except in explicitly defined robustness experiments.
+where $\mu_c$ and $\sigma_c$ are the selected channel mean and standard deviation; setting $\mu_c=0$ and $\sigma_c=1$ gives simple scaling to $[0,1]$. The experiment resizes face crops to $192\times192$ for frozen-backbone feature extraction.
 
 \subsection{CNN Feature Extraction and CBAM}
 A convolutional layer maps an input feature tensor $X$ to output feature maps $Y$; for output channel $o$,
@@ -79,13 +79,7 @@ Here $\sigma$ is the sigmoid function, and $\otimes$ denotes broadcast element-w
 Here pooling is across channels, $[\,;\,]$ denotes concatenation, and $f^{7\times7}$ is a convolution with a $7\times7$ kernel. Thus channel attention addresses which features are informative, while spatial attention addresses where they are informative within a frame. These equations describe CBAM and do not imply that it models relationships across video frames.
 
 \subsection{Training Objective}
-For binary classification, let $y_i\in\{0,1\}$ be the label and $p_i$ the predicted probability of the fake class for training example $i$. The notebook uses unweighted two-class cross-entropy on two logits. In terms of the resulting fake-class softmax probability, this is equivalent to the binary cross-entropy objective
-\begin{equation}
-    \mathcal{L}_{\mathrm{BCE}}=-\frac{1}{N}\sum_{i=1}^{N}
-    \left[y_i\log(p_i)+(1-y_i)\log(1-p_i)\right],
-    \label{eq:bce}
-\end{equation}
-where $N$ is the number of training examples. The balanced mirror pilot uses mean reduction without class weighting. The c23 pilot uses class-weighted cross-entropy.
+For binary classification, let $y_i\in\{0,1\}$ be the label and $p_i$ the predicted probability of the fake class for training example $i$. The pilot minimizes weighted two-class cross-entropy on the head logits. Real and fake examples receive weights of 2.5 and 0.625, respectively. Training updates the classifier and, where present, the CBAM parameters while keeping the Xception backbone frozen.
 
 \subsection{Inference}
 After CBAM refinement, global average pooling produces a feature vector $h_t$. A two-output linear classifier produces logits $z_{t,0}$ and $z_{t,1}$. The fake-class score is
@@ -99,7 +93,7 @@ The score is a model probability estimate, not proof of manipulation. Let $\math
     \hat{y}_v=\mathbb{1}[P_v\geq\tau],
     \label{eq:video-aggregation}
 \end{equation}
-where $\tau=0.5$ is fixed for both models. Each balanced mirror pilot video has ten retained frames; videos without usable faces are outside the completed mirror experiment. No threshold was tuned on the test set.
+where $\tau=0.5$ is fixed for both models. Each selected video has four retained frames. No threshold was tuned on the test set.
 
 \subsection{Grad-CAM Explainability}
 For target class $c$, let $A^k$ denote the $k$-th feature map of a selected convolutional layer, $y^c$ the class score, and $Z$ the number of spatial locations. Grad-CAM computes the feature-map importance weights and heatmap as
@@ -111,7 +105,7 @@ For target class $c$, let $A^k$ denote the $k$-th feature map of a selected conv
     \end{aligned}
     \label{eq:gradcam}
 \end{equation}
-The c23 pilot overlays the heatmap on the corresponding crop. The balanced mirror pilot did not export heatmaps. It indicates image regions that influence the model score; it is not independent evidence that those regions contain a manipulation artifact \cite{selvaraju2017gradcam}.
+The c23 pilot overlays the heatmap on the corresponding crop. Each heatmap indicates image regions that influence the model score; it is not independent evidence that those regions contain a manipulation artifact \cite{selvaraju2017gradcam}.
 
 \subsection{Application Architecture}
 The application is organized into a video-upload frontend, a FastAPI service, video and face preprocessing, model inference, Grad-CAM generation, and a result dashboard. The service packages the predicted label, confidence score, and visualization for the frontend. This architecture describes the intended end-to-end workflow; deployment performance, supported file limits, and operational behavior should be reported after they are verified in the running application.

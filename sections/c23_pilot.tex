@@ -1,9 +1,3 @@
-\section{Four-Manipulation FF++ c23 Pilot}
-\subsection{Sampling and training}
-The second experiment sampled complete source pairs deterministically within the official FF++ c23 partitions. Each pair contributed two originals and two videos from each of Deepfakes, Face2Face, FaceSwap and NeuralTextures. Eligibility required at least three valid cached face images per video across all categories. The selected 24 training, eight validation and 12 test pairs contributed 240, 80 and 120 videos, respectively. Each retained video supplied four frames (1,760 total). The test set therefore contained 24 authentic and 96 manipulated videos.
-
-Both heads received identical spatial features from a frozen ImageNet-pretrained Xception at $192\times192$. Training used six epochs, batch size 32, learning rate $10^{-3}$ and real/fake cross-entropy weights of 2.5/0.625. Validation video ROC-AUC selected the checkpoint per run. Video scores averaged four frame probabilities and the decision threshold was 0.5. All three training seeds (42, 123 and 2026) used the same subset. Changes in sampling, class balance, resolution and training preclude attributing differences between the two pilots to any single factor.
-
 \begin{table}[t]
 \centering\caption{FF++ c23 pilot. Video metrics in percent for seed 42 and across three head-training seeds (mean $\pm$ sample SD).}
 \label{tab:c23seeds}
@@ -55,4 +49,4 @@ Shared feature extraction took 7.65 seconds on a Tesla T4. Seed-42 head training
 \end{figure}
 On the first frame of Deepfakes video 035\_036, the fake-class score changed from 0.547 to 0.499 with attention, crossing the threshold in the wrong direction. On original 035 it changed from 0.511 to 0.495, correcting the frame decision. Figure~\ref{fig:c23cam} illustrates score sensitivity. Localization accuracy was not measured.
 
-The repository supplement contains all prediction records, training histories, split and coverage tables, configuration, bootstrap intervals, robustness metrics and plots under \path{experiments/ffpp-c23-pilot/}. Eligibility based on cached faces, the small number of test pairs and the frozen backbone limit inference. Neither pilot measures transfer to Celeb-DF.
+The repository supplement contains all prediction records, training histories, split and coverage tables, configuration, bootstrap intervals, robustness metrics and plots under \path{experiments/ffpp-c23-pilot/}. Eligibility based on cached faces, the small number of test pairs and the frozen backbone limit inference. This pilot does not measure transfer to Celeb-DF.

@@ -7,9 +7,6 @@ CNN-based detectors learn visual representations from facial images and video fr
 This paper evaluates a frame-based Xception detector augmented with CBAM against a matched Xception baseline. Facial images are classified independently and their probabilities are averaged at video level. The contributions of this work are:
 \begin{itemize}
     \item An implementation of channel and spatial attention after Xception feature extraction, with an otherwise matched no-attention baseline.
-    \item A documented, balanced FaceForensics++ mirror-subset pilot with source-ID split checks, frame- and video-level metrics, and computational cost comparison.
-    \item An analysis of the observed precision--recall trade-off and training behavior, alongside a proposed protocol for external validation, robustness and explainability.
+    \item A comparison on official FF++ c23 partitions covering four manipulation families, with frame- and video-level evaluation.
+    \item An assessment of training-seed variability, source-pair bootstrap uncertainty, JPEG recompression and qualitative Grad-CAM examples.
 \end{itemize}
-The second pilot extends the comparison to four FF++ c23 manipulation families, with matched training seeds, source-pair bootstrap intervals, JPEG recompression and qualitative Grad-CAM examples.
-
-The remainder of this paper is organized as follows. Section II reviews related work. Section III describes the proposed method. Sections IV and V describe the balanced mirror pilot. Section VI reports the four-manipulation c23 pilot, and Section VII concludes.
