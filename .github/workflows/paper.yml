@@ -1,31 +1,61 @@
 name: Build research paper
 on:
   push:
+    paths:
+      - '**.tex'
+      - '**.bib'
+      - '**.cls'
+      - '**.bst'
+      - 'figures/**'
+      - 'experiments/**'
+      - 'Springer_Nature_LaTeX_Template/figures/**'
+      - 'scripts/check_springer_pdf.py'
+      - '.github/workflows/paper.yml'
   pull_request:
     branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: paper-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install LaTeX
+      - name: Install LaTeX and PDF checks
         run: |
           sudo apt-get update
-          sudo apt-get install -y latexmk texlive-latex-extra texlive-publishers texlive-fonts-recommended texlive-pictures
-      - name: Compile clean PDF
+          sudo apt-get install -y latexmk texlive-latex-extra texlive-publishers texlive-fonts-recommended texlive-pictures lmodern poppler-utils
+      - name: Compile both manuscripts from clean sources
         run: |
+          export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
+          export FORCE_SOURCE_DATE=1
           rm -f main.aux main.bbl main.blg main.log main.pdf
           latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error main.tex
           test -s main.pdf
           if grep -E 'There were undefined references|Citation .* undefined|Reference .* undefined' main.log; then exit 1; fi
+          cd Springer_Nature_LaTeX_Template
+          rm -f sn-article.aux sn-article.bbl sn-article.blg sn-article.log sn-article.pdf
+          latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error sn-article.tex
+          cd ..
+          python3 scripts/check_springer_pdf.py
       - uses: actions/upload-artifact@v4
         with:
           name: research-paper
-          path: main.pdf
+          path: |
+            main.pdf
+            Springer_Nature_LaTeX_Template/sn-article.pdf
           if-no-files-found: error
+      - name: Upload build logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper-build-logs
+          path: |
+            main.log
+            Springer_Nature_LaTeX_Template/sn-article.log
   publish:
     needs: build
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -37,16 +67,16 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: research-paper
-      - name: Commit regenerated PDF
+      - name: Commit both regenerated PDFs
         run: |
           git fetch origin main
           if [ "$(git rev-parse origin/main)" != "$GITHUB_SHA" ]; then
-            echo "Newer commit exists; skipping stale PDF"
+            echo "Newer commit exists; skipping stale PDFs"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add main.pdf
+          git add main.pdf Springer_Nature_LaTeX_Template/sn-article.pdf
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "chore: regenerate research paper PDF [skip ci]"
+          git commit -m "chore: regenerate research paper PDFs [skip ci]"
           git push origin HEAD:main
