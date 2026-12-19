@@ -1,0 +1,47 @@
+{
+  "protocol": "rapid_pilot_v1",
+  "cache_key": "c1dacd4386a13d1510a6",
+  "source": "official_ffpp_c23",
+  "manifest_sha256": "839bfff2e02d379179bfbbba63abfd183dd803b9c250ad4e087f9ce4109b5663",
+  "requested_pairs": {
+    "train": 24,
+    "val": 8,
+    "test": 12
+  },
+  "selected_pairs": {
+    "test": 12,
+    "train": 24,
+    "val": 8
+  },
+  "data_seed": 42,
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "backbone": "legacy_xception.tf_in1k",
+  "pretrained": true,
+  "backbone_frozen": true,
+  "size": 192,
+  "max_frames": 4,
+  "min_frames": 3,
+  "epochs": 6,
+  "lr": 0.001,
+  "head_batch": 32,
+  "threshold": 0.5,
+  "aggregation": "mean frame fake probability",
+  "jpeg_quality": 40,
+  "torch": "2.11.0+cu130",
+  "timm": "1.0.30",
+  "gpu": "Tesla T4",
+  "sampling": "Complete usable official source pairs; deterministic ordering; no source pair crosses splits.",
+  "optional_analyses_complete": true,
+  "actual_videos": 440,
+  "actual_frames": 1760,
+  "class_weights": [
+    2.5,
+    0.625
+  ],
+  "shared_feature_seconds": 7.646594998000069,
+  "total_wall_seconds": 285.158041778
+}

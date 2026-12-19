@@ -1,0 +1,98 @@
+\subsection{Uncertainty and training-seed variability}
+Resampling the 12 test source pairs together for both models (500 valid bootstrap draws) gave paired 95\% intervals in percentage points of $[-3.33,10.00]$ for the accuracy change, $[-3.95,8.02]$ for F1 and $[-1.46,4.58]$ for ROC-AUC. All three intervals include zero. The three-seed averages in Table~\ref{tab:c23seeds} also show that the seed-42 ROC-AUC ordering reverses on average. Seed variability measures sensitivity to head training on this fixed sample.
+\begin{table}[H]
+\centering\caption{FF++ c23 pilot. Video metrics in percent across three head-training seeds (mean $\pm$ sample SD).}
+\label{tab:c23seeds}
+\small
+\begin{tabular}{lrr}
+\toprule
+Metric & Xception & +CBAM\\
+\midrule
+Accuracy & $65.3\pm15.2$ & $63.9\pm11.7$\\
+Precision & $83.4\pm2.8$ & $84.9\pm1.5$\\
+Recall & $71.5\pm26.8$ & $67.0\pm19.3$\\
+F1 & $74.9\pm14.5$ & $73.7\pm12.0$\\
+ROC-AUC & $60.9\pm0.6$ & $60.3\pm1.1$\\
+Specificity & $40.3\pm31.3$ & $51.4\pm18.8$\\
+Balanced acc. & $55.9\pm2.6$ & $59.2\pm0.3$\\
+Avg. precision & $84.3\pm0.3$ & $83.9\pm0.6$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Frame aggregation and manipulation families}
+Table~\ref{tab:levels} compares the same predictions before and after averaging within each video. Aggregation raised ROC-AUC for both heads. At frame level, Xception had the higher ROC-AUC; at video level, CBAM did.
+\begin{table}[H]
+\centering\small
+\caption{Frame and video results at seed 42 (\%).}
+\label{tab:levels}
+\begin{tabular}{llrrr}
+\toprule
+Model & Unit & Accuracy & F1 & ROC-AUC\\
+\midrule
+Xception & frame & 61.46 & 73.53 & 59.23\\
+Xception & video & 62.50 & 74.29 & 60.50\\
++CBAM & frame & 62.29 & 73.96 & 58.95\\
++CBAM & video & 65.00 & 75.86 & 61.50\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:family} compares 24 fake videos from each family against the same 24 originals. FaceSwap yielded the highest ROC-AUC for both models and NeuralTextures the lowest.
+\begin{table}[H]
+\centering\caption{Video ROC-AUC by manipulation family.}
+\label{tab:family}
+\begin{tabular}{lrr}\toprule
+Family & Xception & +CBAM\\\midrule
+Deepfakes & 0.6510 & 0.6649\\
+Face2Face & 0.5677 & 0.5885\\
+FaceSwap & 0.6528 & 0.6719\\
+NeuralTextures & 0.5486 & 0.5347\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{JPEG recompression}
+JPEG quality-40 recompression of the cached crops reduced Xception ROC-AUC from 0.6050 to 0.6011 and CBAM ROC-AUC from 0.6150 to 0.6055. Accuracy fell to 60.83\% and 61.67\%, respectively. This perturbation tests image recompression only. Official c40 video evaluation remains open.
+
+\subsection{Checkpoint selection and computational cost}
+Table~\ref{tab:epochs} reports the checkpoints selected by validation video ROC-AUC. The baseline peaked at epoch four and CBAM at epoch three of the six training epochs.
+\begin{table}[H]
+\centering\small
+\caption{Seed-42 validation-selected checkpoints.}
+\label{tab:epochs}
+\begin{tabular}{lrrrr}
+\toprule
+Model & Epoch & Train loss & Val. loss & Val. AUC\\
+\midrule
+Xception & 4 & 0.6581 & 0.6879 & 0.6006\\
++CBAM & 3 & 0.6825 & 0.6874 & 0.5928\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:cost} shows the cost of training each head after the shared feature extraction step (7.65 seconds on a Tesla T4). Full state tensors occupied 79.60 and 81.60 MiB, respectively, and head checkpoints occupied 0.018 and 2.019 MiB. The complete experiment took 285.2 seconds.
+\begin{table}[H]
+\centering\small
+\caption{Model size and seed-42 head-training time.}
+\label{tab:cost}
+\begin{tabular}{lrrr}
+\toprule
+Model & Parameters & Trainable & Time (s)\\
+\midrule
+Xception & 20,811,050 & 4,098 & 1.52\\
++CBAM & 21,335,436 & 528,484 & 12.01\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Qualitative inspection}
+On the first frame of Deepfakes video 035\_036, the fake-class score changed from 0.547 to 0.499 with attention, crossing the threshold in the wrong direction. On original 035 it changed from 0.511 to 0.495, correcting the frame decision. Figure~\ref{fig:c23cam} illustrates score sensitivity. Localization accuracy was not measured.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth,height=0.36\textheight,keepaspectratio]{experiments/ffpp-c23-pilot/gradcam_heatmaps.png}
+\caption{Seed-42 Grad-CAM examples for two original and two Deepfakes frames from one source pair. Each overlay derives from a $6\times6$ feature map.}
+\label{fig:c23cam}
+\end{figure}
+
+\subsection{Limitations and supporting data}
+The repository supplement contains all prediction records, training histories, split and coverage tables, configuration, bootstrap intervals, robustness metrics and plots under \path{experiments/ffpp-c23-pilot/}. Eligibility based on cached faces, the small number of test pairs and the frozen backbone limit inference. This pilot does not measure transfer to Celeb-DF.

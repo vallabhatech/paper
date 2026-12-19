@@ -4,6 +4,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{float}
 \usepackage{url}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
@@ -40,9 +41,10 @@ chbhavani99@gmail.com}
 }
 
 \maketitle
+\raggedbottom
 
 \begin{abstract}
-Deepfake video detection requires reliable discrimination between authentic and manipulated facial content. This study evaluates Xception with and without a Convolutional Block Attention Module (CBAM) using a balanced pilot subset of FaceForensics++ obtained from a third-party face-image mirror. The subset comprises 200 videos and 2,000 frames, with 30 held-out test videos. Both models use mean frame-probability aggregation and a fixed threshold of 0.5. Video-level ROC-AUC is 0.9244 for Xception and 0.9289 for Xception with CBAM; both achieve 80.0\% accuracy. CBAM increases fake-class precision from 80.0\% to 100.0\% but decreases recall from 80.0\% to 60.0\% and F1 from 80.0\% to 75.0\%. The attention module adds 2.52\% to the parameter count. These single-seed results indicate a threshold-dependent trade-off rather than conclusive superiority. Compression provenance is unverified, and external Celeb-DF testing, robustness evaluation, and Grad-CAM validation remain future work.
+We compare Xception with and without channel and spatial attention for deepfake detection. The pilot used 440 videos from official c23 partitions covering four manipulation families. On 120 held-out videos at seed 42, CBAM increased ROC-AUC from 0.6050 to 0.6150 and accuracy from 62.5\% to 65.0\%. The paired source-bootstrap interval for the ROC-AUC difference included zero. Across three training seeds on the same subset, mean ROC-AUC was 0.6089 for Xception and 0.6027 with CBAM. The evidence does not establish a consistent discrimination gain from attention. External generalization remains untested.
 \end{abstract}
 
 \begin{IEEEkeywords}

@@ -1,0 +1,16 @@
+split,label,method,videos,frames,source_pairs
+test,0,original,24,96,12
+test,1,Deepfakes,24,96,12
+test,1,Face2Face,24,96,12
+test,1,FaceSwap,24,96,12
+test,1,NeuralTextures,24,96,12
+train,0,original,48,192,24
+train,1,Deepfakes,48,192,24
+train,1,Face2Face,48,192,24
+train,1,FaceSwap,48,192,24
+train,1,NeuralTextures,48,192,24
+val,0,original,16,64,8
+val,1,Deepfakes,16,64,8
+val,1,Face2Face,16,64,8
+val,1,FaceSwap,16,64,8
+val,1,NeuralTextures,16,64,8

@@ -1,0 +1,7 @@
+# VERITAS — Preliminary FF++ pilot (not the full benchmark)
+
+The experiment used official FaceForensics++ c23 split metadata. Complete source pairs were sampled deterministically within the official train, validation and test partitions. Only cached videos with at least 3 valid selected face images in every category for the source pair were eligible. The actual sample comprised 440 videos and 1760 frames; selected pairs: {'test': 12, 'train': 24, 'val': 8}. Both models received identical cached Xception spatial features at 192×192 pixels. The ImageNet-pretrained Xception backbone was frozen, and only the linear head (baseline) or CBAM plus linear head (proposed) were trained for 6 epochs, with weighted cross-entropy. Best epoch was selected using validation video ROC-AUC. Test videos used the mean of frame fake probabilities and a fixed 0.5 decision threshold. Main tables report seed 42; repeated-seed results concern head training on the same fixed subset, not independent dataset splits.
+
+Limitations: pilot subset; eligibility selection bias; reduced resolution and frame count; frozen backbone rather than end-to-end fine-tuning; JPEG recompression of cached faces is not the official c40 video benchmark; Grad-CAM is qualitative; no Celeb-DF or full-dataset generalization result. Do not present these results as a 5,000-video full experiment or as evidence of superior CBAM performance unless the measured values support that claim.
+
+Measured wall-clock seconds (including shared feature extraction): 285.2.
