@@ -18,9 +18,7 @@
 
 \section{Introduction}
 
-The growing quality and accessibility of deep-learning-based face manipulation have made it increasingly difficult to distinguish authentic videos from manipulated content by visual inspection alone. Deepfakes can be misused for misinformation, impersonation fraud, and non-consensual content, while uncertainty about authenticity can also undermine trust in genuine media. These risks motivate practical detection methods for digital forensics, journalism, cybersecurity, and content moderation.
-
-CNN-based detectors learn visual representations from facial images and video frames. However, subtle manipulation traces may be concentrated around facial regions such as the eyes, mouth, and blending boundaries. A conventional CNN does not explicitly encode which spatial features should receive greater emphasis. In addition, measured performance depends on manipulation types, dataset composition, split design, compression, and evaluation protocol. Strong results on one benchmark alone do not establish generalization to other datasets or real-world video conditions.
+Realistic facial manipulation creates risks for media verification and motivates automated deepfake detection. CNNs can learn facial forgery cues, while attention may emphasize informative channels and image regions. However, performance depends on manipulation type, compression, preprocessing and split design. High in-domain scores alone do not establish transfer to new datasets or real-world videos.
 
 This paper evaluates a frame-based Xception detector augmented with CBAM against a matched Xception baseline. Facial images are classified independently and their probabilities are averaged at video level. The contributions of this work are:
 \begin{itemize}
@@ -38,7 +36,7 @@ This paper evaluates a frame-based Xception detector augmented with CBAM against
 
 These counts describe the published benchmarks rather than the number of samples processed in this study. Source-video and identity overlap across partitions should be controlled where metadata permits, and related frames must remain within the same partition. The experimental protocol specifies the intended splits and evaluation procedure.
 
-Recent benchmark work highlights the importance of standardized protocols and broader manipulation coverage. DeepfakeBench provides a unified evaluation framework spanning multiple datasets, detectors, and protocols \cite{yan2023deepfakebench}. DF40 expands manipulation diversity to 40 techniques and reports evaluations across multiple protocols \cite{yan2024df40}. Deepfake-Eval-2024 focuses on in-the-wild media circulated in 2024, while a WACV 2026 study examines cross-benchmark generalization across 14 datasets \cite{chandra2025deepfakeeval,yermakov2026generalizes}. These benchmarks provide context for the present study, but they are not evaluated in the current protocol. Results on a FaceForensics++ pilot alone must not be generalized to newer manipulation methods or in-the-wild media.
+Recent evaluations emphasize standardized protocols, diverse manipulation methods and in-the-wild testing: DeepfakeBench, DF40, Deepfake-Eval-2024 and a 14-dataset study provide broader context \cite{yan2023deepfakebench,yan2024df40,chandra2025deepfakeeval,yermakov2026generalizes}. None is evaluated here; the present evidence is limited to FF++ c23.
 
 \subsection{CNN-Based Detection}
 CNN-based systems learn visual patterns that may distinguish manipulated from authentic media. Xception uses depthwise separable convolutions and has been applied to image classification \cite{chollet2017xception}. Residual networks use identity shortcuts to support deeper CNNs \cite{he2016deep}. MesoNet was designed as a compact network for facial video forgery detection \cite{afchar2018mesonet}. These architectures motivate CNN feature extraction for facial forgery analysis. Comparisons remain meaningful only when datasets, splits, preprocessing, and evaluation units are consistently reported.
@@ -117,18 +115,6 @@ The score is a model probability estimate, not proof of manipulation. Let $\math
     \label{eq:video-aggregation}
 \end{equation}
 where $\tau=0.5$ is fixed for both models. Each retained video has ten frame predictions. The exported configuration specifies a threshold of 0.5.
-
-\subsection{Grad-CAM Explainability}
-For target class $c$, let $A^k$ denote the $k$-th feature map of a selected convolutional layer, $y^c$ the class score, and $Z$ the number of spatial locations. Grad-CAM computes the feature-map importance weights and heatmap as
-\begin{equation}
-    \begin{aligned}
-        \alpha_k^c&=\frac{1}{Z}\sum_i\sum_j
-        \frac{\partial y^c}{\partial A_{ij}^k},\\
-        L_{\mathrm{Grad-CAM}}^c&=\operatorname{ReLU}\!\left(\sum_k\alpha_k^cA^k\right).
-    \end{aligned}
-    \label{eq:gradcam}
-\end{equation}
-The current export contains no Grad-CAM maps; examples from the earlier pilot are not used to interpret the current model. Each heatmap indicates image regions that influence the model score; it is not independent evidence that those regions contain a manipulation artifact \cite{selvaraju2017gradcam}.
 
 \section{Experimental Setup}
 \subsection{Dataset and partitions}
