@@ -1,0 +1,42 @@
+{
+  "run_name": "official_c23_full_four_data42_seed42_f10_sz299_strict0_b8_h3_ft2",
+  "profile": "full_four",
+  "data_seed": 42,
+  "strict_target": false,
+  "mirror_frame_filter": null,
+  "run_celeb_df": false,
+  "run_folder_inference": false,
+  "actual_videos": 4999,
+  "actual_frames": 49990,
+  "manifest_sha256": "67350282b5509de3f6b181205fb2e6b868275c99a91620dc4139b91327a14d5e",
+  "source": "official",
+  "compression": "c23",
+  "seed": 42,
+  "targets": {
+    "train": 720,
+    "val": 140,
+    "test": 140
+  },
+  "frames_per_video": 10,
+  "size": 299,
+  "batch": 8,
+  "head_epochs": 3,
+  "finetune_epochs": 2,
+  "torch": "2.14.1+cu130",
+  "timm": "1.0.32",
+  "gpu": "Tesla T4",
+  "threshold": 0.5,
+  "aggregation": "mean fake probability",
+  "methods": [
+    "original",
+    "Deepfakes",
+    "Face2Face",
+    "FaceSwap",
+    "NeuralTextures"
+  ],
+  "class_weights": [
+    2.5,
+    0.625
+  ],
+  "compression_setting": "c23"
+}

@@ -1,0 +1,3 @@
+model,accuracy_mean,accuracy_std,accuracy_count,precision_mean,precision_std,precision_count,recall_mean,recall_std,recall_count,f1_mean,f1_std,f1_count,roc_auc_mean,roc_auc_std,roc_auc_count
+xception,0.8655221745350501,,1,0.9057591623036648,,1,0.928443649373882,,1,0.9169611307420494,,1,0.9229491438793764,,1
+xception_cbam,0.8655221745350501,,1,0.902946273830156,,1,0.9320214669051878,,1,0.9172535211267606,,1,0.9203935599284436,,1

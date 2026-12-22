@@ -1,0 +1,3 @@
+model,accuracy,precision,recall,f1,roc_auc,specificity,balanced_accuracy
+xception,86.55,90.58,92.84,91.7,92.29,61.43,77.14
+xception_cbam,86.55,90.29,93.2,91.73,92.04,60.0,76.6

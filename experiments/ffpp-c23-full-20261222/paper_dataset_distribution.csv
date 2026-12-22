@@ -1,0 +1,16 @@
+split,label,method,videos,frames
+test,Real,original,140,1400
+test,Fake,Deepfakes,139,1390
+test,Fake,Face2Face,140,1400
+test,Fake,FaceSwap,140,1400
+test,Fake,NeuralTextures,140,1400
+train,Real,original,720,7200
+train,Fake,Deepfakes,720,7200
+train,Fake,Face2Face,720,7200
+train,Fake,FaceSwap,720,7200
+train,Fake,NeuralTextures,720,7200
+val,Real,original,140,1400
+val,Fake,Deepfakes,140,1400
+val,Fake,Face2Face,140,1400
+val,Fake,FaceSwap,140,1400
+val,Fake,NeuralTextures,140,1400

@@ -1,0 +1,3 @@
+Model,Total Parameters,Parameters (Millions),Model Size (MB)
+xception,20811050,20.811,79.68
+xception_cbam,21335436,21.335,81.68

@@ -1,0 +1,5 @@
+Model,Level,Samples,Accuracy,Precision,Recall,F1,AUC
+xception,frame,6990,84.62,90.32,90.47,90.39,87.74
+xception,video,699,86.55,90.58,92.84,91.7,92.29
+xception_cbam,frame,6990,83.92,90.18,89.66,89.92,87.21
+xception_cbam,video,699,86.55,90.29,93.2,91.73,92.04

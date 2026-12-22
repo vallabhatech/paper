@@ -3,9 +3,10 @@
 - `sn-article.tex`: complete, standalone manuscript source in the Springer Nature class linked by the conference.
 - `sn-article.pdf`: anonymous review PDF. Upload this file to CMT, not the root IEEE PDF.
 - `sn-bibliography.bib`: the paper's bibliography; sample references have been replaced.
-- `figures/gradcam_heatmaps.png`: the existing pilot figure, copied here so the folder builds independently.
+- `figures/full-20261222/`: all six figures from the latest export, copied here so the folder builds independently.
+- `figures/gradcam_heatmaps.png`: historical pilot image, no longer included in the current manuscript.
 
-The original title and abstract are preserved. This version reports the 440-video FF++ c23 pilot and its limitations. It does not claim a consistent attention benefit or completed external generalization tests. Author names, affiliations and identifying repository links are omitted from the review PDF. Add all authors separately in CMT.
+The title is preserved and the abstract now reports the 4,999-video FF++ c23 run from 22 December 2026 (699 held-out videos), with single-seed limitations. It does not claim a consistent attention benefit or completed external generalization tests. Author names, affiliations and identifying repository links are omitted from the review PDF. Add all authors separately in CMT.
 
 ## Build
 

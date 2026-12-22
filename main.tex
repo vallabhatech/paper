@@ -44,7 +44,7 @@ chbhavani99@gmail.com}
 \raggedbottom
 
 \begin{abstract}
-We compare Xception with and without channel and spatial attention for deepfake detection. The pilot used 440 videos from official c23 partitions covering four manipulation families. On 120 held-out videos at seed 42, CBAM increased ROC-AUC from 0.6050 to 0.6150 and accuracy from 62.5\% to 65.0\%. The paired source-bootstrap interval for the ROC-AUC difference included zero. Across three training seeds on the same subset, mean ROC-AUC was 0.6089 for Xception and 0.6027 with CBAM. The evidence does not establish a consistent discrimination gain from attention. External generalization remains untested.
+We compare Xception with and without channel and spatial attention for deepfake video detection on official FaceForensics++ c23 partitions. The completed run retained 4,999 videos and 49,990 frames across four manipulation families. On 699 held-out videos, both models achieved 86.55\% accuracy. Xception obtained ROC-AUC 0.9229 and F1 0.9170; Xception with CBAM obtained ROC-AUC 0.9204 and F1 0.9173. Paired source-pair bootstrap intervals for accuracy, F1 and ROC-AUC differences included zero. Averaging ten frame probabilities improved ROC-AUC for both models, while NeuralTextures remained the most difficult manipulation family. These single-seed results do not establish an attention benefit or cross-dataset generalization.
 \end{abstract}
 
 \begin{IEEEkeywords}
