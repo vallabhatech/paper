@@ -1,2 +1,8 @@
 \section{Conclusion}
-On 699 held-out FF++ c23 videos, Xception and Xception with CBAM both achieved 86.55\% accuracy. CBAM slightly increased F1 (0.9170 to 0.9173) while reducing ROC-AUC (0.9229 to 0.9204) and specificity. Paired source-pair bootstrap intervals include zero for all three tested metric differences. Thus the larger single-seed run supports effective in-domain discrimination but does not establish a benefit from attention. Additional training seeds, external dataset evaluation, robustness tests and separate channel/spatial ablations are needed before broader conclusions can be drawn.
+For the 699 test videos of the FF++ c23 database, both standard Xception and Xception+CBAM gave a similar accuracy of 86.55\% on average.
+
+The F1-score for standard Xception was 0.9170, while it was 0.9173 with CBAM. The ROC-AUC for standard Xception was 0.9229 and 0.9204 after adding CBAM. Specificity was also lower for the CBAM version.
+
+The performance of standard Xception and Xception+CBAM on the FF++ c23 database was effectively equivalent, as both achieved 86.55\% accuracy and Table~\ref{tab:ci} showed no statistically significant difference in accuracy, F1-score, or ROC-AUC. Therefore, CBAM did not provide better performance in this experiment.
+
+Other datasets with multiple seed values are required to draw more robust conclusions. Ablation studies should also be conducted to assess performance with additional configurations.

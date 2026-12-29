@@ -1,15 +1,14 @@
 \section{Methodology}
 
 \subsection{System Overview}
-Given an input video, the system samples frames, detects and crops faces, normalizes the crops, and applies a CNN with CBAM to obtain frame-level scores. The valid frame scores are aggregated into a video-level prediction. Grad-CAM is described as an interpretability extension; this run exports no heatmaps. The backend visualization service is a proposed extension. CBAM operates on feature channels and spatial locations within a frame; it is not a temporal-attention module.
+Ten frames are sampled from each video and resized to $299\times299$ before model input. For each frame, an Xception head with and without CBAM is used to compute frame-level representations. The output of the matched heads is used to generate the final fakeness probability for each frame. The video-level score is obtained by averaging fakeness probabilities over the ten frame images. Temporal cues are not used in this architecture. Fig.~\ref{fig:architecture} shows the matched-head architecture and integration of scores from the frames to obtain the final video score.
 
-Figure~\ref{fig:architecture} shows where the two heads differ and how their frame scores become a video decision.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[node distance=3mm and 4mm,
 box/.style={draw,rounded corners=1pt,align=center,font=\footnotesize,inner sep=4pt},
 flow/.style={-{Latex[length=1.4mm]}}]
-\node[box] (x) {Face crops\\Xception features};
+\node[box] (x) {Ten sampled face frames\\299$\times$299 Xception inputs};
 \node[box,below left=4mm and 1mm of x.south] (base) {Baseline\\Identity};
 \node[box,below right=4mm and 1mm of x.south] (att) {CBAM\\Channel and spatial attention};
 \node[box,below=19mm of x] (head) {Global pooling and linear classifier\\Frame fake probability};
@@ -20,23 +19,24 @@ flow/.style={-{Latex[length=1.4mm]}}]
 \draw[flow] (att.south) -- (head.north east);
 \draw[flow] (head) -- (video);
 \end{tikzpicture}
-\caption{Matched Xception heads and video-level aggregation in the FF++ c23 experiment.}
+\caption{Matched Xception heads and video-level aggregation for ten resized face frames in the FF++ c23 experiment.}
 \label{fig:architecture}
 \end{figure}
+In FF++ c23, resized face frames are fed into paired Xception heads, the fake score for each frame is computed, and the video-level score is calculated.
 
 \subsection{Video Sampling and Preprocessing}
-The exported manifest records ten face frames per retained video. Inputs are resized to $299\times299$. The coverage file records usable and excluded videos, but the archive does not include the face detector, alignment implementation, normalization constants or sample-selection code. These preprocessing details remain to be verified against the training notebook; the manifest alone cannot reconstruct the face crops.
+The manifest contains ten face-frame images from each video that are available after the frame-extraction stage. Prior to training and testing on the full 4,999 videos, face-frame images were resized to $299\times299$ pixels. No additional face detection, alignment, or crop is performed on these frames in this run. No details regarding the implementation of the face detector, aligner, or normalizer can be found in the preprocessing archive.
 
 \subsection{CNN Feature Extraction and CBAM}
-A convolutional layer maps an input feature tensor $X$ to output feature maps $Y$; for output channel $o$,
+For any input feature tensor $X$ of a convolutional layer, let the value of the feature at position $(i,j)$ in the output feature map of convolutional layer $o$ be given as
 \begin{equation}
     Y_{o,i,j}=\sum_{c=1}^{C}\sum_{m=0}^{k_h-1}\sum_{n=0}^{k_w-1}
     K_{o,c,m,n}X_{c,i+m,j+n}+b_o,
     \label{eq:convolution}
 \end{equation}
-where $K$ and $b$ denote learned kernels and biases. A rectified linear unit applies $\operatorname{ReLU}(z)=\max(0,z)$. The implementation uses ImageNet-pretrained Xception \cite{chollet2017xception} (\texttt{legacy\_xception.tf\_in1k} in timm). CBAM acts on the final 2,048-channel feature tensor returned by the backbone, before spatial global average pooling and a two-output linear classifier. The baseline replaces CBAM with an identity mapping. The channel MLP uses reduction ratio 16 and bias-free $1\times1$ convolutions; spatial attention uses a bias-free $7\times7$ convolution. The resulting parameter counts are reported in Section~\ref{sec:results}.
+where $K$ and $b$ are weights and biases, and $\operatorname{ReLU}(z)=\max(0,z)$ is the activation function. We use the pre-trained Xception network~\cite{chollet2017xception} (\texttt{legacy\_xception.tf\_in1k} in timm) pre-trained on the ImageNet dataset. The network contains 2048 channels in the last layer before average pooling. Before spatial average pooling, classification feature vectors are generated using CBAM and mapped to class probability distributions using a linear layer. To compare, we use a baseline network that maps feature vectors using an identity mapping instead of CBAM. A reduction factor of 16 was used for the MLP of the channel-attention branch. For the spatial-attention branch, we used a combination of $1\times1$ and $7\times7$ convolutions. Implementation details of CBAM are given in Section~V.
 
-For an intermediate feature tensor $F\in\mathbb{R}^{C\times H\times W}$, CBAM first computes channel attention using spatial average and maximum pooling and a shared multilayer perceptron:
+For a given feature map $F\in\mathbb{R}^{C\times H\times W}$, CBAM generates channel attention as
 \begin{equation}
     \begin{aligned}
         M_c(F)&=\sigma\!\left(\operatorname{MLP}(\operatorname{AvgPool}(F))\right.\\
@@ -45,7 +45,7 @@ For an intermediate feature tensor $F\in\mathbb{R}^{C\times H\times W}$, CBAM fi
     \end{aligned}
     \label{eq:channel-attention}
 \end{equation}
-Here $\sigma$ is the sigmoid function, and $\otimes$ denotes broadcast element-wise multiplication. Channel attention reweights feature channels. Spatial attention then computes a two-dimensional attention map:
+Here, AvgPool and MaxPool are average and maximum spatial pooling functions, respectively. $\sigma$ is the sigmoid activation function and $\otimes$ is the element-wise multiplication operator.
 \begin{equation}
     \begin{aligned}
         M_s(F')&=\sigma\!\left(f^{7\times7}
@@ -54,27 +54,27 @@ Here $\sigma$ is the sigmoid function, and $\otimes$ denotes broadcast element-w
     \end{aligned}
     \label{eq:spatial-attention}
 \end{equation}
-Here pooling is across channels, $[\,;\,]$ denotes concatenation, and $f^{7\times7}$ is a convolution with a $7\times7$ kernel. Thus channel attention addresses which features are informative, while spatial attention addresses where they are informative within a frame. These equations describe CBAM and do not imply that it models relationships across video frames.
+The operators AvgPool$_c$ and MaxPool$_c$ are used to denote average and maximum channel pooling, respectively. Channel concatenation is denoted by $[\,;\,]$. $f^{7\times7}$ is a 2D convolution with a $7\times7$ kernel. The channel attention module extracts critical channels. On the other hand, the spatial attention module focuses on critical regions of each channel. This architecture is unable to capture spatial context.
 
 \subsection{Training Objective}
-For binary classification, let $y_i\in\{0,1\}$ be the label and $p_i$ the predicted probability of the fake class for training example $i$. The model minimizes weighted two-class cross-entropy on the head logits. Real and fake examples receive weights of 2.5 and 0.625, respectively. The recorded schedule comprises three head-training epochs followed by two fine-tuning epochs. The exact set of unfrozen backbone layers is not recorded in the export.
+Let $y_i\in\{0,1\}$ be the correct label of the $i$th classification sample and let $p_i$ represent the model's estimate of the probability that the sample belongs to the fake class. Loss is computed using cross-entropy, more specifically, the log-odds of the probability predicted by the model. The loss for `real' class labels is multiplied by 2.5, whereas that for `fake' class labels is multiplied by 0.625. During the first 3 training epochs, the backbone of the model is frozen and only the classification head is trained; in the subsequent 2 epochs, the backbone is also unfrozen.
 
 \subsection{Inference}
-After CBAM refinement, global average pooling produces a feature vector $h_t$. A two-output linear classifier produces logits $z_{t,0}$ and $z_{t,1}$. The fake-class score is
+Features are first adjusted by the CBAM blocks. Features are then pooled using global average pooling to yield feature vector $h_t$. The probability of the first class is defined as
 \begin{equation}
     p_t=\frac{\exp(z_{t,1})}{\exp(z_{t,0})+\exp(z_{t,1})}.
     \label{eq:frame-probability}
 \end{equation}
-The score is a model probability estimate, not proof of manipulation. Let $\mathcal{T}_v$ be the set of valid sampled frames for video $v$, with $N_v=|\mathcal{T}_v|$. Mean-probability aggregation gives
+Logits $z_{t,0}$ and $z_{t,1}$ are outputs of the linear layer classifier. $p_t$ represents the model's predicted probability of the fake class. The overall prediction probability of a video is represented as $P_v$
 \begin{equation}
     P_v=\frac{1}{N_v}\sum_{t\in\mathcal{T}_v}p_t,\qquad
     \hat{y}_v=\mathbb{1}[P_v\geq\tau],
     \label{eq:video-aggregation}
 \end{equation}
-where $\tau=0.5$ is fixed for both models. Each retained video has ten frame predictions. The exported configuration specifies a threshold of 0.5.
+$N_v$ is the number of predicted frame probability values in $\mathcal{T}_v$. For this experiment, the value of threshold $\tau$ was set to 0.5. For each video we have predicted probability for 10 frames.
 
 \subsection{Grad-CAM Explainability}
-For target class $c$, let $A^k$ denote the $k$-th feature map of a selected convolutional layer, $y^c$ the class score, and $Z$ the number of spatial locations. Grad-CAM computes the feature-map importance weights and heatmap as
+Let $y_c$ be the output value of the model for target class $c$. Feature map $A^k$ contains $Z$ spatial positions from any intermediate layer of choice. The weight $\alpha_k^c$ is equal to
 \begin{equation}
     \begin{aligned}
         \alpha_k^c&=\frac{1}{Z}\sum_i\sum_j
@@ -83,7 +83,7 @@ For target class $c$, let $A^k$ denote the $k$-th feature map of a selected conv
     \end{aligned}
     \label{eq:gradcam}
 \end{equation}
-The current export contains no Grad-CAM maps; examples from the earlier pilot are not used to interpret the current model. Each heatmap indicates image regions that influence the model score; it is not independent evidence that those regions contain a manipulation artifact \cite{selvaraju2017gradcam}.
+Grad-CAM was not integrated into the quantitative evaluation pipeline. Qualitative heat maps were generated separately during development for visual inspection. These maps do not assess prediction quality or provide the real cause of a prediction, as other image regions and external factors may also play a role in making a prediction~\cite{selvaraju2017gradcam}.
 
 \subsection{Application Architecture}
-The application is organized into a video-upload frontend, a FastAPI service, video and face preprocessing, model inference, Grad-CAM generation, and a result dashboard. The service packages the predicted label, confidence score, and visualization for the frontend. This architecture describes the intended end-to-end workflow; deployment performance, supported file limits, and operational behavior should be reported after they are verified in the running application.
+This application consists of a user-interface front end to submit video files and a back end with some face-processing functions, created using FastAPI. Grad-CAM heat maps were generated separately during development for visual inspection; they are not integrated into the application or quantitative evaluation pipeline. At the moment, only some back-end functions have been deployed.

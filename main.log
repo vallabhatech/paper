@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.30)  9 DEC 2026 14:48
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.30)  29 DEC 2026 18:56
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -264,6 +264,15 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \@lastruleclass=\count305
 \@thisrulewidth=\dimen195
 )
+(C:\Users\S Harivallabha Sai\AppData\Local\Programs\MiKTeX\tex/latex/float\floa
+t.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count306
+\float@exts=\toks24
+\float@box=\box57
+\@float@everytoks=\toks25
+\@floatcapt=\box58
+)
 (C:\Users\S Harivallabha Sai\AppData\Local\Programs\MiKTeX\tex/latex/url\url.st
 y
 \Urlmuskip=\muskip18
@@ -277,13 +286,13 @@ ayer\pgf.sty
 ies\pgfrcs.sty
 (C:\Users\S Harivallabha Sai\AppData\Local\Programs\MiKTeX\tex/generic/pgf/util
 ities\pgfutil-common.tex
-\pgfutil@everybye=\toks24
+\pgfutil@everybye=\toks26
 \pgfutil@tempdima=\dimen196
 \pgfutil@tempdimb=\dimen197
 )
 (C:\Users\S Harivallabha Sai\AppData\Local\Programs\MiKTeX\tex/generic/pgf/util
 ities\pgfutil-latex.def
-\pgfutil@abb=\box57
+\pgfutil@abb=\box59
 )
 (C:\Users\S Harivallabha Sai\AppData\Local\Programs\MiKTeX\tex/generic/pgf/util
 ities\pgfrcs.code.tex
@@ -303,12 +312,12 @@ Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
 
 (C:\Users\S Harivallabha Sai\AppData\Local\Programs\MiKTeX\tex/generic/pgf/util
 ities\pgfkeys.code.tex
-\pgfkeys@pathtoks=\toks25
-\pgfkeys@temptoks=\toks26
+\pgfkeys@pathtoks=\toks27
+\pgfkeys@temptoks=\toks28
 
 (C:\Users\S Harivallabha Sai\AppData\Local\Programs\MiKTeX\tex/generic/pgf/util
 ities\pgfkeyslibraryfiltered.code.tex
-\pgfkeys@tmptoks=\toks27
+\pgfkeys@tmptoks=\toks29
 ))
 \pgf@x=\dimen198
 \pgf@y=\dimen199
@@ -322,14 +331,14 @@ ities\pgfkeyslibraryfiltered.code.tex
 \pgf@yd=\dimen263
 \w@pgf@writea=\write3
 \r@pgf@reada=\read2
-\c@pgf@counta=\count306
-\c@pgf@countb=\count307
-\c@pgf@countc=\count308
-\c@pgf@countd=\count309
-\t@pgf@toka=\toks28
-\t@pgf@tokb=\toks29
-\t@pgf@tokc=\toks30
-\pgf@sys@id@count=\count310
+\c@pgf@counta=\count307
+\c@pgf@countb=\count308
+\c@pgf@countc=\count309
+\c@pgf@countd=\count310
+\t@pgf@toka=\toks30
+\t@pgf@tokb=\toks31
+\t@pgf@tokc=\toks32
+\pgf@sys@id@count=\count311
 
 (C:\Users\S Harivallabha Sai\AppData\Local\Programs\MiKTeX\tex/generic/pgf/syst
 emlayer\pgf.cfg
@@ -348,8 +357,8 @@ File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
 (C:\Users\S Harivallabha Sai\AppData\Local\Programs\MiKTeX\tex/generic/pgf/syst
 emlayer\pgfsyssoftpath.code.tex
 File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfsyssoftpath@smallbuffer@items=\count311
-\pgfsyssoftpath@bigbuffer@items=\count312
+\pgfsyssoftpath@smallbuffer@items=\count312
+\pgfsyssoftpath@bigbuffer@items=\count313
 )
 (C:\Users\S Harivallabha Sai\AppData\Local\Programs\MiKTeX\tex/generic/pgf/syst
 emlayer\pgfsysprotocol.code.tex
@@ -388,11 +397,11 @@ Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
 (C:\Users\S Harivallabha Sai\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math
 \pgfmathparser.code.tex
 \pgfmath@dimen=\dimen264
-\pgfmath@count=\count313
-\pgfmath@box=\box58
-\pgfmath@toks=\toks31
-\pgfmath@stack@operand=\toks32
-\pgfmath@stack@operation=\toks33
+\pgfmath@count=\count314
+\pgfmath@box=\box60
+\pgfmath@toks=\toks33
+\pgfmath@stack@operand=\toks34
+\pgfmath@stack@operation=\toks35
 )
 (C:\Users\S Harivallabha Sai\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math
 \pgfmathfunctions.code.tex)
@@ -416,7 +425,7 @@ Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
 \pgfmathcalc.code.tex)
 (C:\Users\S Harivallabha Sai\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math
 \pgfmathfloat.code.tex
-\c@pgfmathroundto@lastzeros=\count314
+\c@pgfmathroundto@lastzeros=\count315
 ))
 (C:\Users\S Harivallabha Sai\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math
 \pgfint.code.tex)
@@ -453,10 +462,10 @@ File: pgfcorepathusage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 (C:\Users\S Harivallabha Sai\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basi
 clayer\pgfcorescopes.code.tex
 File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfpic=\box59
-\pgf@hbox=\box60
-\pgf@layerbox@main=\box61
-\pgf@picture@serial@count=\count315
+\pgfpic=\box61
+\pgf@hbox=\box62
+\pgf@layerbox@main=\box63
+\pgf@picture@serial@count=\count316
 )
 (C:\Users\S Harivallabha Sai\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basi
 clayer\pgfcoregraphicstate.code.tex
@@ -491,8 +500,8 @@ File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 clayer\pgfcoreshade.code.tex
 File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgf@max=\dimen288
-\pgf@sys@shading@range@num=\count316
-\pgf@shadingcount=\count317
+\pgf@sys@shading@range@num=\count317
+\pgf@shadingcount=\count318
 )
 (C:\Users\S Harivallabha Sai\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basi
 clayer\pgfcoreimage.code.tex
@@ -501,7 +510,7 @@ File: pgfcoreimage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 (C:\Users\S Harivallabha Sai\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basi
 clayer\pgfcoreexternal.code.tex
 File: pgfcoreexternal.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfexternal@startupbox=\box62
+\pgfexternal@startupbox=\box64
 )
 (C:\Users\S Harivallabha Sai\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basi
 clayer\pgfcorelayers.code.tex
@@ -522,7 +531,7 @@ File: pgfcorerdf.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 (C:\Users\S Harivallabha Sai\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modu
 les\pgfmoduleshapes.code.tex
 File: pgfmoduleshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfnodeparttextbox=\box63
+\pgfnodeparttextbox=\box65
 )
 (C:\Users\S Harivallabha Sai\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modu
 les\pgfmoduleplot.code.tex
@@ -553,8 +562,8 @@ ities\pgffor.code.tex
 Package: pgffor 2025-08-29 v3.1.11a (3.1.11a)
 \pgffor@iter=\dimen291
 \pgffor@skip=\dimen292
-\pgffor@stack=\toks34
-\pgffor@toks=\toks35
+\pgffor@stack=\toks36
+\pgffor@toks=\toks37
 ))
 (C:\Users\S Harivallabha Sai\AppData\Local\Programs\MiKTeX\tex/generic/pgf/fron
 tendlayer/tikz\tikz.code.tex
@@ -563,7 +572,7 @@ Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
 (C:\Users\S Harivallabha Sai\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libr
 aries\pgflibraryplothandlers.code.tex
 File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgf@plot@mark@count=\count318
+\pgf@plot@mark@count=\count319
 \pgfplotmarksize=\dimen293
 )
 \tikz@lastx=\dimen294
@@ -574,23 +583,23 @@ File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \tikz@lastmovetoy=\dimen299
 \tikzleveldistance=\dimen300
 \tikzsiblingdistance=\dimen301
-\tikz@figbox=\box64
-\tikz@figbox@bg=\box65
-\tikz@tempbox=\box66
-\tikz@tempbox@bg=\box67
-\tikztreelevel=\count319
-\tikznumberofchildren=\count320
-\tikznumberofcurrentchild=\count321
-\tikz@fig@count=\count322
+\tikz@figbox=\box66
+\tikz@figbox@bg=\box67
+\tikz@tempbox=\box68
+\tikz@tempbox@bg=\box69
+\tikztreelevel=\count320
+\tikznumberofchildren=\count321
+\tikznumberofcurrentchild=\count322
+\tikz@fig@count=\count323
 
 (C:\Users\S Harivallabha Sai\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modu
 les\pgfmodulematrix.code.tex
 File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfmatrixcurrentrow=\count323
-\pgfmatrixcurrentcolumn=\count324
-\pgf@matrix@numberofcolumns=\count325
+\pgfmatrixcurrentrow=\count324
+\pgfmatrixcurrentcolumn=\count325
+\pgf@matrix@numberofcolumns=\count326
 )
-\tikz@expandcount=\count326
+\tikz@expandcount=\count327
 
 (C:\Users\S Harivallabha Sai\AppData\Local\Programs\MiKTeX\tex/generic/pgf/fron
 tendlayer/tikz/libraries\tikzlibrarytopaths.code.tex
@@ -611,41 +620,41 @@ File: tikzlibrarypositioning.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 (C:\Users\S Harivallabha Sai\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\
 l3backend-pdftex.def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count327
+\l__color_backend_stack_int=\count328
 ) (main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 12.
-LaTeX Font Info:    ... okay on input line 12.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 12.
-LaTeX Font Info:    ... okay on input line 12.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 12.
-LaTeX Font Info:    ... okay on input line 12.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 12.
-LaTeX Font Info:    ... okay on input line 12.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 12.
-LaTeX Font Info:    ... okay on input line 12.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 12.
-LaTeX Font Info:    ... okay on input line 12.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 12.
-LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
 
 -- Lines per column: 56 (exact).
 
 (C:\Users\S Harivallabha Sai\AppData\Local\Programs\MiKTeX\tex/context/base/mki
 i\supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count328
+\scratchcounter=\count329
 \scratchdimen=\dimen306
-\scratchbox=\box68
-\nofMPsegments=\count329
-\nofMParguments=\count330
-\everyMPshowfont=\toks36
-\MPscratchCnt=\count331
+\scratchbox=\box70
+\nofMPsegments=\count330
+\nofMParguments=\count331
+\everyMPshowfont=\toks38
+\MPscratchCnt=\count332
 \MPscratchDim=\dimen307
-\MPnumerator=\count332
-\makeMPintoPDFobject=\count333
-\everyMPtoPDFconversion=\toks37
+\MPnumerator=\count333
+\makeMPintoPDFobject=\count334
+\everyMPtoPDFconversion=\toks39
 )
 (C:\Users\S Harivallabha Sai\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-p
 kg\epstopdf-base.sty
@@ -657,34 +666,87 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 pstopdf-sys.cfg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-LaTeX Font Info:    Calculating math sizes for size <11> on input line 42.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 42.
+LaTeX Font Info:    Calculating math sizes for size <11> on input line 46.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 46.
 
 
 (C:\Users\S Harivallabha Sai\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\u
 msa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 42.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 46.
 
 
 (C:\Users\S Harivallabha Sai\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\u
 msb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-)
-Underfull \hbox (badness 3158) in paragraph at lines 48--50
-[]\OT1/ptm/b/it/9 Index Terms\OT1/ptm/b/n/9 ---deepfake de-tec-tion, at-ten-tio
-n mech-a-nisms,
- []
-
-(sections/introduction.tex) (sections/related_work.tex [1{C:/Users/S Harivallab
-ha Sai/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/S Harivallabh
-a Sai/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}
+) (sections/introduction.tex) (sections/related_work.tex [1{C:/Users/S Harivall
+abha Sai/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/S Harivalla
+bha Sai/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}
 
 
 ])
-(sections/methodology.tex [2]) (sections/experiments.tex [3])
-(sections/results.tex) (sections/conclusion.tex [4]) (main.bbl)
+(sections/methodology.tex
+LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 3
+7.
+
+(C:\Users\S Harivallabha Sai\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1
+pcr.fd
+File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
+) [2]) (sections/experiments.tex) (sections/results.tex
+<experiments/ffpp-c23-full-20261222/xception_confusion.png, id=26, 462.528pt x 
+346.896pt>
+File: experiments/ffpp-c23-full-20261222/xception_confusion.png Graphic file (t
+ype png)
+<use experiments/ffpp-c23-full-20261222/xception_confusion.png>
+Package pdftex.def Info: experiments/ffpp-c23-full-20261222/xception_confusion.
+png  used on input line 31.
+(pdftex.def)             Requested size: 120.95892pt x 90.71484pt.
+<experiments/ffpp-c23-full-20261222/xception_cbam_confusion.png, id=28, 462.528
+pt x 346.896pt>
+File: experiments/ffpp-c23-full-20261222/xception_cbam_confusion.png Graphic fi
+le (type png)
+<use experiments/ffpp-c23-full-20261222/xception_cbam_confusion.png>
+Package pdftex.def Info: experiments/ffpp-c23-full-20261222/xception_cbam_confu
+sion.png  used on input line 32.
+(pdftex.def)             Requested size: 120.95892pt x 90.71484pt.
+ [3]
+<experiments/ffpp-c23-full-20261222/roc.png, id=32, 462.528pt x 346.896pt>
+File: experiments/ffpp-c23-full-20261222/roc.png Graphic file (type png)
+<use experiments/ffpp-c23-full-20261222/roc.png>
+Package pdftex.def Info: experiments/ffpp-c23-full-20261222/roc.png  used on in
+put line 66.
+(pdftex.def)             Requested size: 206.07484pt x 154.55614pt.
+<experiments/ffpp-c23-full-20261222/per_manipulation_auc.png, id=33, 578.16pt x
+ 289.08pt>
+File: experiments/ffpp-c23-full-20261222/per_manipulation_auc.png Graphic file 
+(type png)
+<use experiments/ffpp-c23-full-20261222/per_manipulation_auc.png>
+Package pdftex.def Info: experiments/ffpp-c23-full-20261222/per_manipulation_au
+c.png  used on input line 85.
+(pdftex.def)             Requested size: 214.19815pt x 107.09908pt.
+<experiments/ffpp-c23-full-20261222/xception_loss.png, id=34, 462.528pt x 346.8
+96pt>
+File: experiments/ffpp-c23-full-20261222/xception_loss.png Graphic file (type p
+ng)
+<use experiments/ffpp-c23-full-20261222/xception_loss.png>
+Package pdftex.def Info: experiments/ffpp-c23-full-20261222/xception_loss.png  
+used on input line 94.
+(pdftex.def)             Requested size: 120.95892pt x 90.71484pt.
+<experiments/ffpp-c23-full-20261222/xception_cbam_loss.png, id=35, 462.528pt x 
+346.896pt>
+File: experiments/ffpp-c23-full-20261222/xception_cbam_loss.png Graphic file (t
+ype png)
+<use experiments/ffpp-c23-full-20261222/xception_cbam_loss.png>
+Package pdftex.def Info: experiments/ffpp-c23-full-20261222/xception_cbam_loss.
+png  used on input line 95.
+(pdftex.def)             Requested size: 120.95892pt x 90.71484pt.
+ [4 <./experiments/ffpp-c23-full-20261222/xception_confusion.png> <./experiment
+s/ffpp-c23-full-20261222/xception_cbam_confusion.png> <./experiments/ffpp-c23-f
+ull-20261222/roc.png>]) (sections/conclusion.tex) (main.bbl [5 <./experiments/f
+fpp-c23-full-20261222/per_manipulation_auc.png> <./experiments/ffpp-c23-full-20
+261222/xception_loss.png> <./experiments/ffpp-c23-full-20261222/xception_cbam_l
+oss.png>])
 
 ** Conference Paper **
 Before submitting the final camera ready copy, remember to:
@@ -696,7 +758,7 @@ Before submitting the final camera ready copy, remember to:
  uses only Type 1 fonts and that every step in the generation
  process uses the appropriate paper size.
 
-[5
+[6
 
 ] (main.aux)
  ***********
@@ -705,35 +767,36 @@ L3 programming layer <2025-12-24>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 14678 strings out of 467871
- 303130 string characters out of 5412048
- 698057 words of memory out of 5000000
- 43286 multiletter control sequences out of 15000+600000
- 671793 words of font info for 131 fonts, out of 8000000 for 9000
+ 14814 strings out of 467871
+ 306967 string characters out of 5412048
+ 696329 words of memory out of 5000000
+ 43413 multiletter control sequences out of 15000+600000
+ 673412 words of font info for 135 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,11n,104p,1085b,759s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,11n,104p,1010b,724s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/S Harivallabha Sai/AppData/Local/Programs/MiKTeX/fonts/type1/public
-/amsfonts/cm/cmbx10.pfb><C:/Users/S Harivallabha Sai/AppData/Local/Programs/MiK
-TeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/S Harivallabha Sai/AppD
-ata/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/S
- Harivallabha Sai/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/
-cmmi5.pfb><C:/Users/S Harivallabha Sai/AppData/Local/Programs/MiKTeX/fonts/type
-1/public/amsfonts/cm/cmmi7.pfb><C:/Users/S Harivallabha Sai/AppData/Local/Progr
-ams/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/S Harivallabha Sa
-i/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Us
-ers/S Harivallabha Sai/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfont
-s/cm/cmr7.pfb><C:/Users/S Harivallabha Sai/AppData/Local/Programs/MiKTeX/fonts/
-type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/S Harivallabha Sai/AppData/Local/
-Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/S Harivallab
-ha Sai/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10
-.pfb><C:/Users/S Harivallabha Sai/AppData/Local/Programs/MiKTeX/fonts/type1/urw
-/times/utmb8a.pfb><C:/Users/S Harivallabha Sai/AppData/Local/Programs/MiKTeX/fo
-nts/type1/urw/times/utmbi8a.pfb><C:/Users/S Harivallabha Sai/AppData/Local/Prog
-rams/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/S Harivallabha Sai/AppDa
-ta/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (5 pages, 211509 bytes).
+/amsfonts/cm/cmex10.pfb><C:/Users/S Harivallabha Sai/AppData/Local/Programs/MiK
+TeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/S Harivallabha Sai/AppD
+ata/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi5.pfb><C:/Users/S 
+Harivallabha Sai/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/c
+mmi7.pfb><C:/Users/S Harivallabha Sai/AppData/Local/Programs/MiKTeX/fonts/type1
+/public/amsfonts/cm/cmr10.pfb><C:/Users/S Harivallabha Sai/AppData/Local/Progra
+ms/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/S Harivallabha Sai/
+AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr9.pfb><C:/Users
+/S Harivallabha Sai/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/c
+m/cmsy10.pfb><C:/Users/S Harivallabha Sai/AppData/Local/Programs/MiKTeX/fonts/t
+ype1/public/amsfonts/cm/cmsy7.pfb><C:/Users/S Harivallabha Sai/AppData/Local/Pr
+ograms/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/S Harivallabha
+ Sai/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.p
+fb><C:/Users/S Harivallabha Sai/AppData/Local/Programs/MiKTeX/fonts/type1/urw/c
+ourier/ucrr8a.pfb><C:/Users/S Harivallabha Sai/AppData/Local/Programs/MiKTeX/fo
+nts/type1/urw/times/utmb8a.pfb><C:/Users/S Harivallabha Sai/AppData/Local/Progr
+ams/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/S Harivallabha Sai/AppDa
+ta/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/S Harivalla
+bha Sai/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
+Output written on main.pdf (6 pages, 463660 bytes).
 PDF statistics:
- 97 PDF objects out of 1000 (max. 8388607)
+ 118 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
- 13 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 43 words of extra memory for PDF output out of 10000 (max. 10000000)
 

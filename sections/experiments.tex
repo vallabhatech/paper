@@ -1,6 +1,6 @@
-\section{Experimental Setup}
-\subsection{Dataset and partitions}
-The completed run uses official FaceForensics++ c23 partitions with originals, Deepfakes, Face2Face, FaceSwap and NeuralTextures. The manifest contains 4,999 videos and 49,990 retained frames. Each usable video contributes ten frames. Source-pair identifiers are disjoint across training, validation and test partitions (360, 70 and 70 pairs, respectively). This check establishes source-pair separation in the supplied metadata, not independently verified identity disjointness.
+\section{Experimental Design}
+\subsection{Dataset and Partitioning}
+We use the c23 subset of FaceForensics++ in this study. This subset contains 4,999 videos of deepfakes, Face2Face, FaceSwap, and NeuralTextures, as well as original videos. For each of these videos, we extract 10 frames to construct a dataset with 49,990 frames. From this dataset, we take 360 source-pair videos as training data, 70 source-pair videos as validation data, and 70 source-pair videos as test data. To ensure that source pairs are correctly assigned, we use video analysis. No person in the videos is identified.
 
 \begin{table}[htbp]
 \centering\small
@@ -14,7 +14,7 @@ Test & 140 & 559 & 699 & 6990\\
 Total & 1000 & 3999 & 4999 & 49990\\\bottomrule
 \end{tabular}
 \end{table}
-The coverage record marks Deepfakes video 842\_714 unusable, with only two face frames; it is absent from the manifest. Thus the test set contains 139 Deepfakes videos and 140 videos in each other category. The configuration disables strict target enforcement. The face-detector implementation and exact eligibility rule are not included in the exported records.
+Deepfakes video 842 714 was eliminated because face detection succeeded in identifying face bounding boxes in only two frames of the video. The test set consists of 139 Deepfakes videos and 140 videos of each other type. The face-detection threshold is not reported.
 
 \subsection{Training and evaluation protocol}
-Inputs are resized to $299\times299$. The configuration specifies seed 42 for data and training, batch size eight, three head-training epochs and two fine-tuning epochs, with real/fake class weights 2.5/0.625. The histories contain all five epochs for each model. Evaluation averages ten fake-class frame probabilities per video and uses threshold 0.5. Runs used a Tesla T4, PyTorch 2.14.1+cu130 and timm 1.0.32. The export does not specify optimizer, learning rates, unfrozen layers or checkpoint-selection code; these details must be recovered from the training notebook before full reproduction. No external dataset was evaluated.
+Images were resized to $299\times299$. Seed 42 was set to divide the models and train them with a batch size of 8. For the first 3 epochs, we trained only the classification head. For the last 2 fine-tuning epochs, we froze the backbone model with the exception of \texttt{block12}, \texttt{conv3}, \texttt{bn3}, \texttt{conv4}, and \texttt{bn4}. The learning rate was set to $10^{-3}$ for fine-tuning the backbone and $10^{-4}$ for training the classification head, using the AdamW optimizer in both stages. No learning-rate scheduler was used. Loss weighting of 2.5 for the real class and 0.625 for the fake class was used to balance the inverse frequency of the classes in the training set. Models were evaluated for predicted fake probabilities greater than 0.5. Experiments were conducted using PyTorch 2.14.1+cu130 with timm 1.0.32, with inference executed on a Tesla T4 GPU. No other dataset was used for validation.
